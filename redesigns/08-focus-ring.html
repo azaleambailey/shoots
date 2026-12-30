@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azalea Bailey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#dcdbd7;color:#141416;font:400 17px/1.5 'Saira Semi Condensed',sans-serif;--v-bg:#dcdbd7;--v-ink:#141416;--v-btn:#141416;--v-btn-ink:#fff;--v-line:0;--v-radius:99px;--v-head:700 34px 'Saira Semi Condensed',sans-serif}
+.app{height:100dvh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.top{display:flex;align-items:center;gap:24px;padding:18px clamp(16px,3vw,44px) 12px}
+h1{font-size:clamp(22px,2.2vw,32px);font-weight:700;line-height:1}
+#cap{color:#4c4c50}.top nav{margin-left:auto;display:flex;gap:22px}.top a{padding:10px 0;font-weight:500}
+.film{display:flex;align-items:center;gap:clamp(16px,3.4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 50vw;position:relative;overscroll-behavior-x:contain}
+.film::-webkit-scrollbar{display:none}.film.drag{scroll-snap-type:none}
+.film button{flex:none;height:min(94%,calc(92vw/var(--r)));aspect-ratio:var(--r);scroll-snap-align:center;transition:height .45s,opacity .35s}
+.film img{width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.film button:not(.on){height:min(70%,calc(80vw/var(--r)));opacity:.75}
+.f1 .film button:not(.on) img{filter:blur(9px)}.f4 .film button:not(.on) img{filter:blur(2.5px)}
+.f16 .film{gap:12px}.f16 .film button,.f16 .film button:not(.on){height:min(56%,calc(40vw/var(--r)));opacity:1}.f16 .film .on{outline:4px solid #c9211c;outline-offset:4px}
+.lens{position:relative;margin-top:16px;user-select:none;touch-action:pan-y;overflow:hidden;background:#aaa}
+.ring{position:relative;height:58px;background:linear-gradient(#f4f3ef,#c9c8c4 40%,#9c9b98);border-top:2px solid #141416;overflow:hidden}
+.grip{height:64px;cursor:grab;background:repeating-linear-gradient(90deg,#0f0f11 0 9px,#5d5d60 9px 11px,#e8e7e3 11px 14px,#77777a 14px 18px);background-position:var(--x,0) 0;border-top:2px solid #141416}.grip:active{cursor:grabbing}
+.lens::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000d,#0006 9%,#fff0 26%,#fff6 40%,#fff0 55%,#0005 88%,#000c)}
+.mark{position:absolute;left:50%;top:0;width:3px;height:16px;margin-left:-1.5px;background:#c9211c;z-index:2}.mark::after{content:"";position:absolute;left:50%;bottom:-11px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#c9211c}
+#scale{position:absolute;left:50%;top:0;height:100%;will-change:transform}
+#scale button{position:absolute;bottom:4px;font-weight:700;font-size:21px;white-space:nowrap;padding:6px 8px 2px;transform:translateX(2px)}
+#scale i{position:absolute;top:0;width:2px;height:9px;background:#141416}#scale i.b{height:18px}
+.stops{display:flex;justify-content:center;align-items:center;gap:clamp(6px,3vw,44px);font-weight:700;font-size:21px;height:62px}
+.stops button{min-width:64px;height:44px;text-align:center;border-radius:4px}.stops button[aria-pressed=true]{background:#141416;color:#fff}
+.stops span{font-weight:500;font-size:16px}
+.about{background:#141416;color:#eceae5;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.about img{width:100%;height:100%;object-fit:cover;min-height:420px}.about>div{padding:clamp(28px,5vw,80px)}.about h2{font-size:clamp(34px,3.6vw,54px);line-height:1.05;margin-bottom:22px}.about p{margin-bottom:16px;max-width:58ch;font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.links a{border:2px solid #eceae5;border-radius:99px;padding:10px 20px;text-decoration:none;font-weight:500}.links a:hover{background:#eceae5;color:#141416}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:4px 16px;padding-bottom:8px}#cap{order:3;width:100%}.about{grid-template-columns:minmax(0,1fr)}.stops span{display:none}.ring{height:54px}.grip{height:72px}}
+</style>
+</head>
+<body class="f1">
+<main class="app">
+  <header class="top"><h1>Azalea Bailey</h1><span id="cap" role="status"></span><nav><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+  <div class="film" id="film" tabindex="0" aria-label="All photos. Scroll sideways."></div>
+  <div class="lens" id="lens"><div class="ring"><div class="mark"></div><div id="scale"></div></div><div class="grip" id="grip" title="Drag to turn"></div>
+    <div class="ring stops" id="stops"><span>One photo</span><button data-f="f1" aria-pressed="true" aria-label="Focus on one photo">1.4</button><button data-f="f4" aria-pressed="false" aria-label="Neighbours come into view">4</button><button data-f="f16" aria-pressed="false" aria-label="Everything in focus">16</button><span>Everything</span></div></div>
+</main>
+<section class="about" id="about"><img src="img/full/bio-1.jpg" alt="Azalea Bailey in a scarf on a bridge over a river"><div><h2>About me</h2><div data-bio></div><div class="links" id="contact" data-contact></div></div></section>
+<script src="site.js"></script>
+<script>
+{
+  const all = SERIES.flatMap(s => shots(s.id)), film = $('#film'), scale = $('#scale'), grip = $('#grip'), T = 62;
+  film.innerHTML = all.map((n, i) => `<button data-i="${i}" style="--r:${ratio(n)}">${pic(n, 'full')}</button>`).join('');
+  const kids = [...film.children]; let on = -1, k = 0; const start = {};
+  scale.innerHTML = SERIES.map(s => { const a = k; start[s.id] = a; k += s.alts.length; return s.alts.map((_, i) => `<i class="${i ? '' : 'b'}" style="left:${(a + i) * T}px"></i>`).join('') + `<button data-to="${a}" style="left:${a * T}px">${s.name}</button>`; }).join('');
+  const mid = b => b.offsetLeft + b.offsetWidth / 2 - film.clientWidth / 2;
+  const to = (i, soft) => film.scrollTo({ left: mid(kids[Math.max(0, Math.min(51, i))]), behavior: soft && !calm ? 'smooth' : 'instant' });
+  function sync() {
+    const x = film.scrollLeft; let i = 0; while (i < 51 && mid(kids[i + 1]) <= x) i++;
+    const f = i + (i < 51 ? Math.max(0, (x - mid(kids[i])) / (mid(kids[i + 1]) - mid(kids[i]))) : 0);
+    scale.style.transform = `translateX(${-f * T}px)`; grip.style.setProperty('--x', -f * T + 'px');
+    const n = Math.min(51, Math.round(f)); if (n === on) return; kids[on]?.classList.remove('on'); on = n; kids[n].classList.add('on');
+    const [id, j] = all[n].split('-'); $('#cap').textContent = `${series(id).name}, ${j} of ${series(id).alts.length}`;
+  }
+  film.onscroll = () => requestAnimationFrame(sync);
+  film.onclick = e => { const b = e.target.closest('button'); if (!b) return; +b.dataset.i === on ? openSeries(...(([a, c]) => [a, +c])(all[on].split('-'))) : to(+b.dataset.i, true); };
+  film.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); to(on + 1, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); to(on - 1, true); } };
+  scale.onclick = e => { if (e.target.dataset.to && !turned) to(+e.target.dataset.to); };
+  let px = null, turned = false; const lens = $('#lens');
+  lens.onpointerdown = e => { if (e.target.closest('.stops')) return; px = e.clientX; turned = false; };
+  addEventListener('pointermove', e => { if (px === null) return; const d = e.clientX - px; if (!turned && Math.abs(d) < 5) return; turned = true; film.classList.add('drag'); film.scrollLeft -= d * (film.scrollWidth - film.clientWidth) / (51 * T); px = e.clientX; });
+  const drop = () => { if (px !== null && turned) { film.classList.remove('drag'); to(on, true); } px = null; }; addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  $('#stops').onclick = e => { const f = e.target.dataset.f; if (!f) return; document.body.className = f; $$('#stops button').forEach(b => b.setAttribute('aria-pressed', b === e.target)); const keep = on; setTimeout(() => to(keep), 480); };
+  addEventListener('resize', () => to(on)); const first = start.nina; to(first); sync(); setTimeout(() => to(first), 500);
+}
+</script>
+</body>
+</html>

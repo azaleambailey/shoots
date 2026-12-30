@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azalea Bailey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Instrument+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#e9e4dd;color:#0c0c0e;font:500 17px/1.55 'Instrument Sans',sans-serif;--v-bg:#12603f;--v-ink:#fff;--v-btn:#e9e4dd;--v-btn-ink:#0c0c0e;--v-line:0;--v-radius:24px;--v-head:400 28px 'Krona One',sans-serif;
+--diag:repeating-linear-gradient(135deg,#0c0c0e 0 1px,transparent 1px 20px);--vert:repeating-linear-gradient(90deg,#0c0c0e 0 1px,transparent 1px 10px);--horz:repeating-linear-gradient(0deg,#0c0c0e 0 1px,transparent 1px 26px);--dots:radial-gradient(#0c0c0e 1.8px,transparent 2.2px) 0 0/22px 22px;--grid:linear-gradient(#0c0c0e 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,#0c0c0e 1px,transparent 1px) 0 0/72px 72px}
+.brick{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48'%3E%3Cpath d='M0 .5h56M0 24.5h56M14 0v24M42 24v24' stroke='%230c0c0e' fill='none'/%3E%3C/svg%3E") #cdbb82}
+.quilt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:calc((100vw - 32px)/12);margin:16px;border-radius:44px;overflow:hidden;max-width:1700px;border:1px solid #0c0c0e}
+@media(min-width:1732px){.quilt{margin:16px auto;grid-auto-rows:141px}}
+.quilt>*{grid-column:span var(--w);grid-row:span var(--h);border:.5px solid #0c0c0e;position:relative;display:block;overflow:hidden}
+.quilt img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.quilt button:hover img{transform:scale(1.04)}
+.quilt h1,.quilt h2{font:400 clamp(24px,3.1vw,54px)/1.12 'Krona One',sans-serif;letter-spacing:-.03em}
+.quilt h1{font-size:clamp(34px,5.4vw,96px);line-height:1}
+.tag{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(14px,1.8vw,30px);width:100%;height:100%}
+.tag h2,.tag h1{background:var(--c);padding:.12em .22em;margin:-.12em -.22em;border-radius:.16em}
+.tag span{background:#0c0c0e;color:#fff;border-radius:24px;padding:10px 18px;font-weight:600;font-size:15px}
+.q-o{--c:#d9531e;background:var(--diag),#d9531e}.q-b{--c:#4e95b7;background:var(--vert),#4e95b7}.q-c{--c:#a3234f;color:#fff;background:var(--horz),#a3234f}.q-g{--c:#12603f;color:#fff;background:var(--dots),#12603f}.q-p{--c:#e6d5ca;background:var(--grid),#e6d5ca}.q-s{--c:#cdbb82}.q-n{--c:#20265f;color:#fff;background:#20265f}.q-m{--c:#b79a33;background:var(--diag),#b79a33}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{background:#0c0c0e;color:#fff;text-decoration:none;border-radius:24px;padding:11px 20px;font-weight:600}nav a:nth-child(2){background:#d9531e;color:#0c0c0e}nav a:nth-child(3){background:#12603f}
+#puck{position:fixed;left:0;top:0;width:104px;height:104px;margin:-52px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;pointer-events:none;z-index:9;opacity:0;transition:opacity .2s;font-weight:600}
+@media(hover:none){#puck{display:none}}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:16px;border-radius:44px;overflow:hidden;background:#20265f;color:#fff}.about img{width:100%;height:100%;object-fit:cover}.about>div{padding:clamp(24px,5vw,84px)}.about h2{font:400 clamp(26px,3vw,46px)/1.15 'Krona One',sans-serif;margin-bottom:24px}.about p{margin-bottom:16px;max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.links a{border-radius:24px;padding:12px 20px;background:#cdbb82;color:#0c0c0e;text-decoration:none;font-weight:600}.links a:first-child{background:#d9531e}
+@media(max-width:760px){.quilt{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:calc((100vw - 20px)/6);margin:10px;border-radius:28px}.quilt>*{grid-column:span var(--mw,var(--w));grid-row:span var(--mh,var(--h))}.about{grid-template-columns:minmax(0,1fr);margin:10px;border-radius:28px}.quilt h1{font-size:11.4vw}.quilt h2{font-size:clamp(19px,6vw,34px)}.tag span{padding:7px 12px;font-size:14px}}
+.quilt{grid-auto-flow:dense}@media(max-width:760px){.nomob{display:none!important}}
+</style>
+</head>
+<body>
+<main><div class="quilt" id="quilt"></div>
+<section class="about" id="about"><img src="img/full/bio-1.jpg" alt="Azalea Bailey in a scarf on a bridge over a river"><div><h2>About me</h2><div data-bio></div><div class="links" data-contact></div></div></section></main>
+<div id="puck">Open</div>
+<script src="site.js"></script>
+<script>
+{
+  // [kind, value, width, height, phone width, phone height] on a 12-column quilt (6 on phones)
+  const T = [
+    ['home', 'q-p', 7, 4, 6, 4], ['pic', 'isis-1', 3, 4, 3, 4], ['name', 'isis', 2, 2, 3, 2, 'q-o'], ['pat', 'brick', 2, 2, 3, 2],
+    ['pic', 'nina-1', 6, 4, 6, 4], ['name', 'nina', 2, 2, 2, 2, 'brick q-s'], ['pic', 'nina-6', 4, 6, 4, 6], ['pat', 'q-c', 2, 2, 2, 4],
+    ['name', 'dara', 2, 4, 3, 2, 'q-b'], ['pic', 'dara-1', 3, 4, 3, 4], ['pat', 'q-m', 1, 2, 3, 2], ['pat', 'q-g', 2, 2, 0, 0], ['pat', 'q-n', 1, 2, 0, 0], ['pic', 'dara-12', 5, 4, 6, 4], ['pic', 'dara-13', 2, 2, 3, 4], 
+    ['pic', 'nefer-1', 6, 4, 6, 4], ['name', 'nefer', 4, 2, 3, 2, 'q-c'], ['pat', 'q-b', 2, 4, 3, 2], ['pic', 'nefer-3', 2, 3, 3, 4], ['pat', 'q-o', 2, 2, 3, 2], ['pic', 'orjowan-2', 6, 4, 6, 4], ['name', 'orjowan', 4, 2, 3, 2, 'q-p'], ['pic', 'orjowan-3', 4, 3, 6, 4], ['pat', 'brick', 2, 4, 0, 0],
+    ['name', 'grad', 4, 4, 6, 3, 'q-g'], ['pic', 'grad-13', 3, 4, 3, 4], ['pic', 'grad-10', 3, 4, 3, 4], ['pat', 'q-m', 2, 4, 0, 0], ['pic', 'grad-1', 6, 4, 6, 4], ['pic', 'grad-5', 3, 4, 3, 4], ['pic', 'grad-16', 3, 4, 3, 4],
+  ];
+  $('#quilt').innerHTML = T.map(([k, v, w, h, mw, mh, c]) => { const st = `style="--w:${w};--h:${h};--mw:${mw};--mh:${mh}" ${mw ? '' : 'class="nomob"'}`;
+    if (k === 'home') return `<header class="${v}" ${st}><div class="tag"><h1>Azalea<br>Bailey</h1><nav><a href="#about">About</a><a href="#" data-open="isis">Portraits</a><a href="#" data-open="grad">Graduation</a></nav></div></header>`;
+    if (k === 'pic') return `<button data-open="${v}" ${st}>${pic(v, w > 3 ? 'full' : 'small')}</button>`;
+    if (k === 'name') return `<button data-open="${v}" class="${c}" ${st}><div class="tag"><h2>${series(v).name}</h2><span>${series(v).alts.length} photos</span></div></button>`;
+    return `<div class="${v}${mw ? '' : ' nomob'}" ${st.replace('class="nomob"', '')} aria-hidden="true"></div>`; }).join('');
+  /* patch any holes the dense grid leaves, so the quilt is always whole */
+  const quilt = $('#quilt');
+  function patch() {
+    $$('.fill', quilt).forEach(e => e.remove());
+    const cols = getComputedStyle(quilt).gridTemplateColumns.split(' ').length, box = quilt.getBoundingClientRect(), u = quilt.clientWidth / cols, rows = Math.round(quilt.clientHeight / parseFloat(getComputedStyle(quilt).gridAutoRows)), v = quilt.clientHeight / rows;
+    const used = new Set();
+    [...quilt.children].forEach(e => { const r = e.getBoundingClientRect(); if (!r.width) return; for (let y = Math.round((r.top - box.top) / v); y < Math.round((r.bottom - box.top) / v); y++) for (let x = Math.round((r.left - box.left) / u); x < Math.round((r.right - box.left) / u); x++) used.add(x + ',' + y); });
+    const P = ['q-o', 'brick', 'q-c', 'q-b', 'q-g', 'q-m', 'q-n']; let p = 0;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { if (used.has(x + ',' + y)) continue; let w = 1, h = 1; while (x + w < cols && !used.has((x + w) + ',' + y)) w++;
+      grow: while (y + h < rows) { for (let i = 0; i < w; i++) if (used.has((x + i) + ',' + (y + h))) break grow; h++; }
+      for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) used.add((x + i) + ',' + (y + j));
+      quilt.insertAdjacentHTML('beforeend', `<div class="fill ${P[p++ % 7]}" aria-hidden="true" style="grid-area:${y + 1}/${x + 1}/span ${h}/span ${w}"></div>`); }
+  }
+  patch(); let was = innerWidth; addEventListener('resize', () => { if (innerWidth !== was) { was = innerWidth; patch(); } });
+  const puck = $('#puck');
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; puck.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; puck.style.opacity = e.target.closest?.('.quilt [data-open]:not(a)') && !viewer.open ? 1 : 0; });
+}
+</script>
+</body>
+</html>

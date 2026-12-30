@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten photography site redesigns</title>
+<meta name="claude:search" content="Ten working redesigns of a portrait and graduation photography website, side by side. Choose one to browse it full size, step through all ten, and switch between desktop and phone views. Styles include a synth control panel, a model kit, a vending machine, desktop windows, a vintage camera ad, a giant eye, a patchwork quilt, a lens ring, ink posters and cassette tapes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#fff;color:#111;font:500 17px/1.45 'Schibsted Grotesk',sans-serif;color-scheme:light}
+main{padding:clamp(20px,4vw,60px) max(16px,4vw) 70px;max-width:1640px;margin:auto}
+h1{font-size:clamp(34px,4.4vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.lede{margin:14px 0 clamp(26px,4vw,54px);max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(16px,2.6vw,40px)}
+.grid button{display:block;width:100%}
+.shot{position:relative;display:block;padding-right:9%;padding-bottom:5%}
+.shot img{width:100%;border-radius:8px;box-shadow:0 0 0 1px #0002,0 10px 30px #0002;transition:transform .3s}
+.shot img+img{position:absolute;right:0;bottom:0;width:18.5%;border-radius:9px;box-shadow:0 0 0 4px #111,0 12px 26px #0005}
+button:hover .shot img:first-child{transform:translateY(-5px)}
+.grid b{display:block;font-size:clamp(21px,2vw,29px);font-weight:800;letter-spacing:-.02em;margin:8px 0 3px}
+.grid span.d{display:block;max-width:52ch;color:#3c3c3c}
+#stage{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2a2a2c}
+#stage[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#stage header{display:flex;gap:8px;align-items:center;background:#111;color:#fff;padding:6px 12px}
+#stage header button{min-height:44px;padding:0 14px;border-radius:6px;font-weight:700;white-space:nowrap}#stage header button:hover{background:#333}
+#name{margin:0 auto 0 8px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#size[aria-pressed=true]{background:#fff!important;color:#111}
+iframe{width:100%;height:100%;border:0;background:#fff;display:block;margin:auto}
+.phone iframe{width:390px;max-height:844px;border-radius:26px;box-shadow:0 0 0 9px #000}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}#size{display:none}#stage header button{padding:0 10px}}
+</style>
+</head>
+<body>
+<main><h1>Ten ways your site could look</h1><p class="lede">Every version is a working site with 52 of your photos, your bio and your links. Pick one to click around in it.</p><div class="grid" id="grid"></div></main>
+<dialog id="stage"><header><button id="back">All ten</button><span id="name"></span><button id="size" aria-pressed="false">Phone size</button><button id="prev">Previous</button><button id="next">Next</button></header><iframe id="frame" title="Redesign preview"></iframe></dialog>
+<script>
+{
+  const V = [
+    ['01-control-surface', 'Control surface', 'From the music app. Drag the dot across the colored patches to flick through photos, or press play and let the metronome run.'],
+    ['02-model-kit', 'Model kit', 'From the Severance poster. The people you photographed are parts on a molded frame, and each one turns to color when you point at it.'],
+    ['03-vending-machine', 'Vending machine', 'From the vending machine illustration. Each shoot is a boxed figure on a shelf. Pick one, or type its code on the keypad.'],
+    ['04-open-windows', 'Open windows', 'From the collage of browser windows. Your photos become bold dot prints in windows you can drag around.'],
+    ['05-long-copy', 'Long copy', 'From the 1960s camera ad. Your bio pours into the lens, and every shoot follows as a black and white page.'],
+    ['06-watching-eye', 'Watching eye', 'From the eyeball poster. A giant eye made from your photo of Nina follows the cursor and shows each shoot in its pupil.'],
+    ['07-patchwork', 'Patchwork', 'From the patterned color blocks in the music app. Photos and patterns are sewn into one big quilt.'],
+    ['08-focus-ring', 'Focus ring', 'From the lens in the camera ad. Turn the ring to move through the photos, and change the aperture to see one or many.'],
+    ['09-ink-posters', 'Ink posters', 'From the dot printing in the windows collage. Every shoot is a full-screen two-ink poster that stacks as you scroll.'],
+    ['10-mixtape', 'Mixtape', 'From the cassette button in the music app, and because you’re a musician. Each shoot is a tape with its own track list, under your trumpet logo.'],
+  ];
+  const $ = s => document.querySelector(s), stage = $('#stage'), frame = $('#frame'); let at = 0;
+  $('#grid').innerHTML = V.map(([f, n, d], i) => `<button data-i="${i}"><span class="shot"><img src="img/preview/${f}.jpg" alt="${n} on a computer" width="1000" height="625"><img src="img/preview/${f}-phone.jpg" alt="${n} on a phone" width="260" height="520"></span><b>${i + 1}. ${n}</b><span class="d">${d}</span></button>`).join('');
+  const show = i => { at = (i + 10) % 10; frame.src = V[at][0] + '.html'; $('#name').textContent = `${at + 1}. ${V[at][1]}`; if (!stage.open) stage.showModal(); };
+  $('#grid').onclick = e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); };
+  $('#prev').onclick = () => show(at - 1); $('#next').onclick = () => show(at + 1); $('#back').onclick = () => stage.close();
+  stage.onclose = () => { frame.src = 'about:blank'; };
+  $('#size').onclick = e => e.target.setAttribute('aria-pressed', stage.classList.toggle('phone'));
+}
+</script>
+</body>
+</html>

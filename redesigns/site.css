@@ -1,0 +1,39 @@
+/* Shared reset and photo viewer. Each version sets the --v-* values to dress the viewer in its own look. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;--v-bg:#fff;--v-ink:#111;--v-btn:transparent;--v-btn-ink:var(--v-ink);--v-radius:0px;--v-gap:14px;--v-line:1.5px solid currentColor;--v-head:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.viewer{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--v-bg);color:var(--v-ink);overflow-y:auto;overscroll-behavior:contain}
+.viewer::backdrop{background:var(--v-bg)}
+.viewer header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px max(16px,3vw);background:var(--v-bg)}
+.viewer h2{font:var(--v-head);font-size:clamp(24px,3vw,38px);line-height:1.1}
+.viewer .count{margin-right:auto;font-size:15px;white-space:nowrap}
+.viewer header button,.viewer footer button{min-height:44px;padding:8px 18px;background:var(--v-btn);color:var(--v-btn-ink);border:var(--v-line);border-radius:var(--v-radius);font-size:15px;white-space:nowrap}
+.viewer .v-text{max-width:62ch;padding:10px max(16px,3vw) 22px;font-size:17px;line-height:1.5}
+.viewer .wall{display:flex;flex-wrap:wrap;gap:var(--v-gap);padding:6px max(16px,3vw) 24px}
+.viewer .wall button{flex:calc(var(--r)*100) 1 calc(var(--r)*clamp(200px,40vh,420px));aspect-ratio:var(--r);overflow:hidden;border-radius:min(var(--v-radius),18px)}
+.viewer .wall i{flex:1000 1 0;height:0}
+.viewer .wall img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.viewer .wall button:hover img{transform:scale(1.025)}
+.viewer footer{display:flex;gap:10px;padding:10px max(16px,3vw) 24px}
+.viewer .v-series{margin-left:auto}
+.viewer .reel,.viewer .v-all,.viewer .v-prev,.viewer .v-next{display:none}
+.viewer.one{overflow:hidden}
+.viewer.one[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.viewer.one .wall,.viewer.one .v-text{display:none}
+.viewer.one .v-all,.viewer.one .v-prev,.viewer.one .v-next{display:block}
+.viewer.one .reel{display:flex;align-items:center;gap:4vw;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,3vw);scrollbar-width:none;position:relative}
+.viewer.one .reel::-webkit-scrollbar{display:none}
+.viewer.one figure{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center}
+.viewer.one figure img{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:var(--r);border-radius:min(var(--v-radius),18px)}
+.viewer.one footer{padding-top:14px}
+@media(max-width:600px){
+  .viewer header{gap:8px;flex-wrap:wrap}.viewer header button,.viewer footer button{padding:8px 12px;font-size:14px}
+  .viewer .wall button{flex-basis:calc(var(--r)*210px)}
+}

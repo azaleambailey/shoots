@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azalea Bailey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#1d1e22;color:#141416;font:500 17px/1.5 Archivo,sans-serif;--v-bg:#1d1e22;--v-ink:#fff;--v-btn:#fff;--v-btn-ink:#141416;--v-line:0;--v-radius:8px;--v-head:900 34px Archivo,sans-serif;--blue:#1747f5;--yel:#fbd52f;--org:#fb5a0a;--grn:#0e9f55;--pnk:#f49bee}
+.desk{position:relative;height:max(100dvh,700px);max-height:1060px;overflow:hidden}
+.win{position:absolute;border-radius:9px;overflow:hidden;box-shadow:0 14px 34px #0006;display:flex;flex-direction:column;touch-action:none;user-select:none}
+.win>i{flex:none;height:30px;background:#ecebe8;display:flex;align-items:center;gap:7px;padding:0 12px;cursor:grab;font:700 14px Archivo,sans-serif;color:#141416}
+.win>i::before{content:"";width:46px;height:11px;margin-right:4px;background:radial-gradient(circle at 5.5px 5.5px,#f0561d 5px,transparent 5.6px),radial-gradient(circle at 22.5px 5.5px,#f3c52b 5px,transparent 5.6px),radial-gradient(circle at 39.5px 5.5px,#1d9d58 5px,transparent 5.6px)}
+.win.drag>i{cursor:grabbing}
+.win .in{flex:1;position:relative;display:block;width:100%;overflow:hidden}
+.win .in img{position:absolute;max-width:none;-webkit-user-drag:none}
+.win .in .sh{position:absolute}
+.win .cover img{inset:0;width:100%;height:100%;object-fit:cover}
+.win h1{font:900 clamp(44px,10.6vw,186px)/.84 Archivo,sans-serif;font-stretch:90%;letter-spacing:-.045em;padding:.18em .14em;color:#141416}
+.win .in::after{content:"Open";position:absolute;right:10px;bottom:10px;background:#141416;color:#fff;font:700 15px Archivo,sans-serif;padding:6px 14px;border-radius:6px;opacity:0;transition:opacity .15s}.win .in[data-open]:hover::after,.win .in:focus-visible::after{opacity:1}.win .txt::after{display:none}
+.win .txt{padding:16px 18px;font-size:clamp(14px,1.15vw,17px);line-height:1.4}.win .txt a{display:block;padding:8px 0;font-weight:700;overflow-wrap:anywhere}
+.arrow{position:absolute;width:clamp(38px,5vw,76px);z-index:999;pointer-events:none;filter:drop-shadow(3px 4px 0 #0007)}
+.rows{padding:clamp(30px,6vw,90px) max(16px,4vw)}
+.rows section{border-radius:10px;overflow:hidden;margin-bottom:26px;background:var(--c)}
+.rows .t{height:34px;background:#ecebe8;display:flex;align-items:center;padding:0 14px}.rows .t::before{content:"";width:46px;height:11px;background:radial-gradient(circle at 5.5px 5.5px,#f0561d 5px,transparent 5.6px),radial-gradient(circle at 22.5px 5.5px,#f3c52b 5px,transparent 5.6px),radial-gradient(circle at 39.5px 5.5px,#1d9d58 5px,transparent 5.6px)}
+.rows h2{font:900 clamp(38px,6vw,92px)/.9 Archivo,sans-serif;letter-spacing:-.04em}
+.rows .h{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:22px 22px 16px;flex-wrap:wrap}.rows .h button{background:#141416;color:#fff;font-weight:700;border-radius:7px;padding:12px 18px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:0 22px 22px;scroll-snap-type:x proximity}.strip button{flex:none;scroll-snap-align:start;scroll-margin-left:22px}.strip img{height:clamp(250px,42vh,440px);width:auto;aspect-ratio:var(--r);object-fit:cover;border-radius:5px}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.me .p{background:var(--pnk);position:relative;min-height:380px;overflow:hidden}.me .p img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:94%;max-width:none;width:auto}.me .x{padding:clamp(22px,4vw,60px)}.me .x p{margin:0 0 16px;max-width:62ch;font-size:18px}.me h2{margin-bottom:24px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.links a{background:var(--blue);color:#fff;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:700}
+@media(max-width:760px){.desk{height:max(660px,calc(100dvh - 20px));max-height:800px}.me{grid-template-columns:minmax(0,1fr)}.win>i{height:26px;font-size:13px}.win h1{font-size:17vw}}
+</style>
+</head>
+<body>
+<main>
+<div class="desk" id="desk"></div>
+<div class="rows" id="rows"></div>
+</main>
+<script src="site.js"></script>
+<script>
+{
+  // id, title, colour, [x, y, w, h] wide, [x, y, w, h] phone (percent), contents
+  const cut = (n, css) => `<img src="img/dot/${n}-cut.png" alt="" style="${css}" draggable="false">`, full = n => `<img src="img/dot/${n}.png" alt="" draggable="false">`;
+  const W = [
+    ['orjowan', 'Orjowan', 'yel', [4, 48, 27, 42], [2, 34, 52, 23], full('orjowan-3'), 'cover'],
+    ['grad', 'Graduation', 'grn', [80, 6, 17, 58], [57, 60, 41, 38], cut('grad-5', 'height:96%;bottom:-2%;left:50%;transform:translateX(-50%)')],
+    ['name', 'azaleabailey', 'wht', [5, 6, 45, 47], [3, 3, 88, 29], '<h1>Azalea<br>Bailey</h1>'],
+    ['isis', 'Isis', 'blu', [47, 11, 22, 56], [52, 27, 45, 35], '<svg class="sh" style="left:24%;top:46%;width:70%" viewBox="0 0 100 100"><path d="M18 0h50v34H18z" fill="#fbd52f"/></svg>' + cut('isis-1', 'height:92%;bottom:-1%;left:50%;transform:translateX(-46%)')],
+    ['nefer', 'Nefer', 'wht', [60, 53, 20, 43], [3, 73, 50, 25], '<svg class="sh" style="left:-14%;top:-8%;width:62%" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fb5a0a"/></svg>' + cut('nefer-3', 'height:100%;right:4%;bottom:0')],
+    ['dara', 'Dara', 'org', [66, 9, 16, 40], [4, 49, 42, 24], cut('dara-1', 'height:104%;bottom:-3%;left:50%;transform:translateX(-50%)')],
+    ['nina', 'Nina', 'pnk', [27, 57, 32, 32], [16, 59, 66, 17], full('nina-1'), 'cover'],
+    ['say', 'hello', 'yel', [84, 70, 13.5, 24], null, '', 'txt'],
+  ];
+  const desk = $('#desk'), mq = matchMedia('(max-width:760px)'), COL = { yel: '#fbd52f', grn: '#0e9f55', wht: '#fbfaf7', blu: '#1747f5', org: '#fb5a0a', pnk: '#f49bee' };
+  let z = 20;
+  function build() {
+    desk.innerHTML = W.filter(w => !mq.matches || w[4]).map(([id, t, c, a, b, html, cls = ''], i) => { const [x, y, w, h] = mq.matches ? b : a, s = SERIES.some(s => s.id === id);
+      return `<div class="win" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:${COL[c]};z-index:${i + 1}"><i>${t}</i>${s ? `<button class="in ${cls}" data-open="${id}" aria-label="Open ${t}">${html}</button>` : `<div class="in ${cls}">${html || CONTACT.map(([k, u], j) => `<a href="${u}" target="_blank" rel="noopener">${j == 2 ? 'Email' : k}</a>`).join('')}</div>`}</div>`; }).join('') +
+      `<svg class="arrow" style="left:${mq.matches ? 74 : 44}%;top:${mq.matches ? 65 : 62}%" viewBox="0 0 60 76"><path d="M56 2 2 40l22 4-10 24 14 6 10-24 18 12z" fill="#fff"/></svg>`;
+  }
+  mq.onchange = build; build();
+  let d = null, moved = false;
+  desk.onpointerdown = e => { const w = e.target.closest('.win'); if (!w || e.target.closest('a')) return; w.style.zIndex = ++z; moved = false; d = { w, x: e.clientX, y: e.clientY, l: w.offsetLeft, t: w.offsetTop }; };
+  addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!moved && Math.hypot(dx, dy) < 6) return; moved = true; d.w.classList.add('drag'); d.w.style.left = d.l + dx + 'px'; d.w.style.top = Math.max(0, d.t + dy) + 'px'; });
+  addEventListener('pointerup', () => { if (d) d.w.classList.remove('drag'); d = null; });
+  desk.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  const C = ['#1747f5;color:#fff', '#fb5a0a', '#f49bee', '#fbfaf7', '#fbd52f', '#0e9f55'];
+  $('#rows').innerHTML = SERIES.map((s, i) => `<section style="background:${C[i]}"><div class="t"></div><div class="h"><h2>${s.name}</h2><button data-open="${s.id}">All ${s.alts.length} photos</button></div><div class="strip">${shots(s.id).slice(0, 8).map(n => `<button data-open="${n}" aria-label="${altOf(n)}">${pic(n)}</button>`).join('')}</div></section>`).join('') +
+    `<section style="background:#fbfaf7" id="about"><div class="t"></div><div class="me"><div class="p"><img src="img/dot/bio-1-cut.png" alt="Azalea Bailey in a scarf and jacket"></div><div class="x"><h2>About me</h2>${BIO.map(p => `<p>${p}</p>`).join('')}<div class="links">${CONTACT.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div></div></section>`;
+}
+</script>
+</body>
+</html>
