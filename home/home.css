@@ -1,0 +1,43 @@
+/* Homepage only. The shoot pages use styles.css. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #141414; font: 400 16px/1.4 Arimo, Helvetica, Arial, sans-serif; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+
+.poster { position: relative; height: 100vh; height: 100dvh; min-height: 680px; max-height: 1100px; overflow: hidden; --left: clamp(18px, 5.6vw, 92px); }
+h1 { position: absolute; left: var(--left); top: clamp(24px, 5.6vh, 60px); margin: 0; font-weight: 700; font-size: clamp(40px, 4.6vw, 72px); line-height: .98; letter-spacing: -.04em; }
+.info { position: absolute; left: var(--left); top: calc(clamp(24px, 5.6vh, 60px) + clamp(40px, 4.6vw, 72px) * 1.96 + 18px); width: 330px; z-index: 3; }
+.info p { margin: 0 0 26px; line-height: 1.3; }
+dl { display: grid; grid-template-columns: 92px 1fr; gap: 13px 0; margin: 0; font-size: 15px; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+dd a { display: block; width: fit-content; text-decoration: none; }
+dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.two { columns: 2; }
+
+/* The video's own background is pure white, so it has no visible box on the page. */
+.riso { position: absolute; right: 3vw; top: 50%; translate: 0 -50%; height: min(100%, 68vw); aspect-ratio: 4 / 5; }
+.riso video { display: block; width: 100%; height: 100%; }
+.riso button { position: absolute; right: 7%; bottom: 1.2%; padding: 6px 4px; border: 0; background: none; color: #141414; font: inherit; font-size: 13px; cursor: pointer; }
+.riso button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Two small prints: one near, one smaller and farther back. */
+.figures img { position: absolute; width: auto; z-index: 2; pointer-events: none; }
+.near { left: 5.4%; bottom: 4.5%; height: min(29%, 18vw); }
+.far { left: 26%; bottom: 14%; height: min(17%, 10.6vw); }
+@media (max-height: 859px) { .near { height: min(21%, 18vw); } .far { height: min(13%, 10.6vw); bottom: 11%; } }
+
+@media (max-width: 900px) {
+  .poster { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding: 28px 22px 32px; }
+  h1, .info, .riso { position: static; translate: none; }
+  h1 { font-size: clamp(48px, 15vw, 84px); }
+  .riso { position: relative; order: 1; width: 100%; max-width: 560px; height: auto; margin: 4px auto 0; }
+  .riso button { bottom: 0; padding: 12px 4px; }
+  .info { order: 2; width: 100%; max-width: 440px; margin-top: 20px; }
+  dl { font-size: 16px; }
+  .info dd a { padding: 5px 0; }
+  .info dd:has(a) { margin: -5px 0; }
+  .figures { order: 3; position: relative; height: 52vw; max-height: 330px; margin-top: 28px; }
+  .near { left: 0; bottom: 0; height: 88%; max-width: none; }
+  .far { left: 46%; bottom: 34%; height: 50%; }
+}
