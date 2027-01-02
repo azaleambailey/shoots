@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Film strips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* One strip of film for each photo, pulled through a frame at a time. */
+    .sheet { background: none; display: flex; gap: 1.2vw; overflow: hidden; }
+    .strip { flex: 1; position: relative; overflow: hidden; background: #141414; padding: 0 4%; }
+    .strip::before, .strip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5.4%; left: 2.6%; background: repeating-linear-gradient(#fff 0 9px, transparent 9px 20px); }
+    .strip::after { left: auto; right: 2.6%; }
+    .reel { display: flex; flex-direction: column; gap: 10px; }
+    .f { flex: none; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: 46vw 1fr; gap: var(--edge); }
+      .sheet { position: sticky; top: 0; height: 100vh; padding-left: 1.2vw; }
+      .right { padding: var(--edge) var(--edge) var(--edge) 0; }
+      .id { --big: 21vw; margin-bottom: 5vh; }
+      .when { margin-top: 22px; }
+      .photos { display: grid; gap: 16px; }
+      .photos li { width: min(100%, 62vh); }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { order: -1; } .sheet { height: 118vw !important; gap: 8px; } .photos { width: 100% !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print sheet" role="img" aria-label="Three strips of film, one for each photo of Isis, in many different edits">
+      <div class="strip"><div class="reel"><span class="f" data-photo="chair" data-edit="copy"><img src="img/f-chair-copy.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="cutout"><img src="img/f-chair-cutout.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="print"><img src="img/f-chair-print.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="slant"><img src="img/f-chair-slant.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="ghost"><img src="img/f-chair-ghost.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="coarse"><img src="img/f-chair-coarse.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="drawing"><img src="img/f-chair-drawing.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="negative"><img src="img/f-chair-negative.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="blackout"><img src="img/f-chair-blackout.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="ground"><img src="img/f-chair-ground.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="lines"><img src="img/f-chair-lines.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="chair" data-edit="solar"><img src="img/f-chair-solar.webp" width="480" height="720" alt="" /></span></div></div>
+      <div class="strip"><div class="reel"><span class="f" data-photo="rope" data-edit="print"><img src="img/f-rope-print.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="slant"><img src="img/f-rope-slant.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="ghost"><img src="img/f-rope-ghost.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="coarse"><img src="img/f-rope-coarse.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="drawing"><img src="img/f-rope-drawing.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="negative"><img src="img/f-rope-negative.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="blackout"><img src="img/f-rope-blackout.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="ground"><img src="img/f-rope-ground.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="lines"><img src="img/f-rope-lines.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="solar"><img src="img/f-rope-solar.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="copy"><img src="img/f-rope-copy.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="rope" data-edit="cutout"><img src="img/f-rope-cutout.webp" width="480" height="720" alt="" /></span></div></div>
+      <div class="strip"><div class="reel"><span class="f" data-photo="stand" data-edit="cutout"><img src="img/f-stand-cutout.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="print"><img src="img/f-stand-print.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="slant"><img src="img/f-stand-slant.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="ghost"><img src="img/f-stand-ghost.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="coarse"><img src="img/f-stand-coarse.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="drawing"><img src="img/f-stand-drawing.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="negative"><img src="img/f-stand-negative.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="blackout"><img src="img/f-stand-blackout.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="ground"><img src="img/f-stand-ground.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="lines"><img src="img/f-stand-lines.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="solar"><img src="img/f-stand-solar.webp" width="480" height="720" alt="" /></span><span class="f" data-photo="stand" data-edit="copy"><img src="img/f-stand-copy.webp" width="480" height="720" alt="" /></span></div></div>
+    </div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+  <script src="frames.js"></script>
+  <script>
+    // Move each strip on by one frame, then put the frame that left back at the other end.
+    const reels = [...document.querySelectorAll('.reel')];
+    function pull(reel, up) {
+      const step = reel.firstElementChild.offsetHeight + 10, ease = { duration: 620, easing: 'steps(7)' };
+      if (up) {
+        reel.animate([{ transform: 'none' }, { transform: `translateY(${-step}px)` }], ease).onfinish = () => reel.append(reel.firstElementChild);
+      } else {
+        reel.prepend(reel.lastElementChild);
+        reel.animate([{ transform: `translateY(${-step}px)` }, { transform: 'none' }], ease);
+      }
+    }
+    let n = 0;
+    if (!calm) setInterval(() => { const i = n++ % 3; pull(reels[i], i !== 1); }, 900);
+  </script>
+</body>
+</html>

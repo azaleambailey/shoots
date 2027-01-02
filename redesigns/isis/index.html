@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Isis page drafts</title>
-  <meta name="claude:search" content="Ten design drafts of a portrait photo page for Isis, shown as a grid of large previews. Choosing one opens the working page at desktop or phone size, with buttons to step to the next draft. White page, heavy black lettering, black and white riso prints." />
+  <meta name="claude:search" content="Design drafts of a portrait photo page for Isis: five contact sheets, five big portraits and the ten first drafts, shown as large previews. Choosing one opens the working page at desktop or phone size, with buttons to step to the next draft. White page, heavy black lettering, black and white riso prints." />
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
   <style>
@@ -13,6 +13,8 @@
     body { margin: 0; background: #fff; color: #141414; font: 400 16px/1.4 Arimo, Helvetica, Arial, sans-serif; }
     main { padding: clamp(20px, 3vw, 48px); }
     h1 { margin: 0 0 clamp(20px, 3vw, 40px); font: 900 clamp(40px, 5vw, 76px)/.9 Gabarito, Helvetica, Arial, sans-serif; text-transform: uppercase; }
+    h2 { margin: 64px 0 18px; font-size: 26px; line-height: 1.1; }
+    h1 + h2 { margin-top: 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 36px 28px; }
     a { color: inherit; text-decoration: none; }
     a img { display: block; width: 100%; height: auto; border: 1px solid #d4d4d4; }
@@ -31,8 +33,13 @@
 </head>
 <body>
   <main>
-    <h1>Isis, ten ways</h1>
-    <div class="grid" id="grid"></div>
+    <h1>Isis, second round</h1>
+    <h2>Contact sheet</h2>
+    <div class="grid" id="sheets"></div>
+    <h2>Big portrait</h2>
+    <div class="grid" id="portraits"></div>
+    <h2>First round</h2>
+    <div class="grid" id="first"></div>
   </main>
   <div id="view">
     <nav><button id="all">All drafts</button><button id="prev" aria-label="Previous draft">Back</button><strong id="title"></strong><button id="size">Phone</button><button id="next">Next</button></nav>
@@ -40,7 +47,19 @@
   </div>
   <script>
   {
-    const drafts = [
+    const refined = [
+      ['07-1-twelve-edits', '7.1', 'Twelve edits', 'Three columns, one for each photo, every frame a different edit. Red circles mark the picks.'],
+      ['07-2-film-strips', '7.2', 'Film strips', 'A strip of film for each photo, pulled through one frame at a time.'],
+      ['07-3-thirty-six', '7.3', 'Thirty-six frames', 'A full roll with a wave of edits crossing it. Point at a photo and its frames turn to clean prints.'],
+      ['07-4-light-table', '7.4', 'Light table', 'Loose prints laid out to choose from, picked up one at a time.'],
+      ['07-5-her-colours', '7.5', 'Her colours', 'Black ink on the yellow, red, blue and green from your photos.'],
+      ['08-1-daylight', '8.1', 'Daylight', 'The big portrait in black ink on white, with soft light moving over her face.'],
+      ['08-2-window-light', '8.2', 'Window light', 'On the grey of the studio wall, with window light sliding across her.'],
+      ['08-3-sun-print', '8.3', 'Sun print', 'White on bright blue, like a cyanotype.'],
+      ['08-4-light-crossing', '8.4', 'Light crossing', 'A bar of light crosses and leaves the next pose behind it. Her name in chair yellow.'],
+      ['08-5-whole-frame', '8.5', 'Whole frame', 'The full photo as tall as the screen, with her name in red across its edge.'],
+    ];
+    const first = [
       ['01-sundial', 'Sundial', 'Her shadow swings across the floor under the photos.'],
       ['02-turn', 'Turn', 'The print changes to match the photo you scroll to.'],
       ['03-cut-strips', 'Cut strips', 'She slides apart in strips and comes back together.'],
@@ -52,8 +71,10 @@
       ['09-gallery-wall', 'Gallery wall', 'A long wall you walk along sideways.'],
       ['10-overprint', 'Overprint', 'Your name in denim blue, and dots that shrink until they turn into her.'],
     ];
+    const drafts = [...refined, ...first.map((d, i) => [d[0], String(i + 1), d[1], d[2]])];
     const $ = id => document.getElementById(id);
-    $('grid').innerHTML = drafts.map(([f, n, d], i) => `<a href="#${f}"><img src="thumbs/${f}.webp" width="1080" height="675" alt="" /><b>${i + 1}. ${n}</b>${d}</a>`).join('');
+    const cards = list => list.map(([f, k, n, d]) => `<a href="#${f}"><img src="thumbs/${f}.webp" width="1080" height="675" alt="" loading="lazy" /><b>${k} ${n}</b>${d}</a>`).join('');
+    $('sheets').innerHTML = cards(drafts.slice(0, 5)); $('portraits').innerHTML = cards(drafts.slice(5, 10)); $('first').innerHTML = cards(drafts.slice(10));
     let at = -1, phone = false, frame;
     function fit() {
       if (!frame) return;
@@ -67,8 +88,8 @@
       $('view').classList.toggle('open', at >= 0); document.body.style.overflow = at >= 0 ? 'hidden' : '';
       $('stage').textContent = ''; frame = null;
       if (at < 0) return;
-      $('title').textContent = `${at + 1}. ${drafts[at][1]}`;
-      frame = document.createElement('iframe'); frame.title = drafts[at][1]; frame.src = drafts[at][0] + '.html';
+      $('title').textContent = `${drafts[at][1]} ${drafts[at][2]}`;
+      frame = document.createElement('iframe'); frame.title = drafts[at][2]; frame.src = drafts[at][0] + '.html';
       $('stage').append(frame); fit();
     }
     const go = d => { location.hash = drafts[(at + d + drafts.length) % drafts.length][0]; };

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Sun print</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* Like a cyanotype, the blue prints made by leaving paper in the sun. */
+    .left { background: #1f56a5; color: #fff; }
+    .print { position: relative; }
+    .print::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 62%, #1f56a5 86%); }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: 43vw 1fr; }
+      .left { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; }
+      .print { position: absolute; left: -1vw; top: 0; width: 46vw; }
+      .print img { max-width: none; }
+      .id { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: var(--edge); --big: 19.5vw; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+      h1 { grid-column: 1 / -1; order: -1; margin-bottom: 1vw; }
+      .when { margin: 0; text-align: right; }
+      .photos { display: grid; gap: var(--gap); padding: var(--gap); grid-template-columns: 1fr 1fr; }
+      .photos li:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 800px) { .left { margin: -28px -20px 12px; padding: 28px 20px; display: flex; flex-direction: column; } .id { display: contents; } .print { margin: 12px -20px -30vw !important; } h1 { order: 2; } .when { order: 3; } h1, .when { position: relative; z-index: 1; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="left">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/sunprint-still.webp" /><img src="img/sunprint.webp" width="865" height="1180" alt="Black and white print of Isis" /></picture></div>
+    </div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>

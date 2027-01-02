@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Light table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* Nine loose prints laid out to choose from. One at a time is picked up and comes back in another edit. */
+    .sheet { background: #e2e1dd; overflow: hidden; }
+    .f { position: absolute !important; left: var(--x); top: var(--y); width: 28.5%; rotate: var(--r); padding: 1.6%; box-shadow: 0 2px 5px #0005; transition: translate .35s steps(4), scale .35s steps(4); }
+    .f.up { translate: 0 -3%; scale: 1.05; z-index: 3; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template: 100% / auto 1fr; height: 100vh; min-height: max(620px, 48vw); overflow: hidden; }
+      .sheet { position: relative; height: 100%; width: calc(max(100vh, 620px, 48vw) * .69); }
+      .right { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gap); padding: var(--edge); align-content: space-between; }
+      .id { --big: min(13.5vw, 27vh); }
+      .photos { display: contents; }
+      .photos li:nth-child(1) { grid-area: 1 / 2; width: min(100%, 31vh); justify-self: end; }
+      .photos li:nth-child(2) { grid-area: 2 / 1; align-self: end; width: min(100%, 31vh); }
+      .photos li:nth-child(3) { grid-area: 2 / 2; align-self: end; width: min(100%, 31vh); justify-self: end; }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { order: -1; } .sheet { position: relative !important; aspect-ratio: .69; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print sheet" role="img" aria-label="Contact sheet of the three photos of Isis, each printed in many different edits">
+      <span class="f" data-photo="chair" data-edit="print" style="--x:3%;--y:2%;--r:-3deg"><img src="img/f-chair-print.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="slant" style="--x:36%;--y:5%;--r:2deg"><img src="img/f-rope-slant.webp" width="480" height="720" alt="" /><svg class="pencil" viewBox="0 0 100 150" aria-hidden="true"><path d="M10 14c26-8 60-8 82-3 4 40 3 92-1 128-24 6-58 6-82 1C4 100 5 52 12 8" /></svg></span>
+      <span class="f" data-photo="stand" data-edit="ghost" style="--x:68%;--y:1%;--r:-1.5deg"><img src="img/f-stand-ghost.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="ghost" style="--x:6%;--y:35%;--r:2.5deg"><img src="img/f-chair-ghost.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="coarse" style="--x:37%;--y:37%;--r:-2deg"><img src="img/f-rope-coarse.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="drawing" style="--x:69%;--y:34%;--r:3deg"><img src="img/f-stand-drawing.webp" width="480" height="720" alt="" /><svg class="pencil" viewBox="0 0 100 150" aria-hidden="true"><path d="M50 5c34 0 46 34 45 70s-14 70-46 70S4 112 5 74 20 4 58 7" /></svg></span>
+      <span class="f" data-photo="chair" data-edit="drawing" style="--x:2%;--y:68%;--r:-1deg"><img src="img/f-chair-drawing.webp" width="480" height="720" alt="" /><svg class="pencil" viewBox="0 0 100 150" aria-hidden="true"><path d="M22 9c20-7 52-7 65 3 9 22 9 92-2 124-14 11-56 11-71 0C4 110 4 40 16 8" /></svg></span>
+      <span class="f" data-photo="rope" data-edit="negative" style="--x:35%;--y:69%;--r:2deg"><img src="img/f-rope-negative.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="blackout" style="--x:68%;--y:67%;--r:-2.5deg"><img src="img/f-stand-blackout.webp" width="480" height="720" alt="" /></span>
+    </div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+  <script src="frames.js"></script>
+  <script>
+    const frames = [...document.querySelectorAll('.f')];
+    let n = 0;
+    if (!calm) setInterval(() => {
+      const f = frames[(n++ * 4) % 9];
+      f.classList.add('up');
+      setTimeout(() => setEdit(f, EDITS[(EDITS.indexOf(f.dataset.edit) + 7) % 12]), 360);
+      setTimeout(() => f.classList.remove('up'), 800);
+    }, 1100);
+  </script>
+</body>
+</html>

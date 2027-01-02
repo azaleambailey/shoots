@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Twelve edits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* Rows of three: chair, rope, standing. Every frame is the whole photo in a different edit. The red circles mark the picks. */
+    .sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1vh; padding: 1.1vh; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template: 100% / auto 1fr; height: 100vh; min-height: max(600px, 46vw); overflow: hidden; }
+      .sheet { --h: max(100vh, 46vw); height: 100%; width: calc((var(--h) - 5.5vh) / 4 * 2 / 3 * 3 + 4.4vh); align-content: space-between; }
+      .right { display: flex; flex-direction: column; justify-content: space-between; padding: var(--edge); }
+      .id { display: grid; grid-template-columns: auto 1fr; column-gap: 2vw; align-items: end; --big: min(15vw, 30vh); }
+      .name { grid-column: 1 / -1; }
+      .when { margin: 0 0 1.2vw; }
+      .photos { display: grid; grid-template-columns: .74fr .87fr 1fr; gap: var(--gap); width: min(100%, 97vh); align-items: end; }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { order: -1; } .sheet { gap: 8px; padding: 8px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print sheet" role="img" aria-label="Contact sheet of the three photos of Isis, each printed in many different edits">
+      <span class="f" data-photo="chair" data-edit="copy"><img src="img/f-chair-copy.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="cutout"><img src="img/f-rope-cutout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="print"><img src="img/f-stand-print.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="slant"><img src="img/f-chair-slant.webp" width="480" height="720" alt="" /><svg class="pencil" viewBox="0 0 100 150" aria-hidden="true"><path d="M22 9c20-7 52-7 65 3 9 22 9 92-2 124-14 11-56 11-71 0C4 110 4 40 16 8" /></svg></span>
+      <span class="f" data-photo="rope" data-edit="ghost"><img src="img/f-rope-ghost.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="coarse"><img src="img/f-stand-coarse.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="drawing"><img src="img/f-chair-drawing.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="negative"><img src="img/f-rope-negative.webp" width="480" height="720" alt="" /><svg class="pencil" viewBox="0 0 100 150" aria-hidden="true"><path d="M10 14c26-8 60-8 82-3 4 40 3 92-1 128-24 6-58 6-82 1C4 100 5 52 12 8" /></svg></span>
+      <span class="f" data-photo="stand" data-edit="blackout"><img src="img/f-stand-blackout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="ground"><img src="img/f-chair-ground.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="lines"><img src="img/f-rope-lines.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="solar"><img src="img/f-stand-solar.webp" width="480" height="720" alt="" /><svg class="pencil" viewBox="0 0 100 150" aria-hidden="true"><path d="M50 5c34 0 46 34 45 70s-14 70-46 70S4 112 5 74 20 4 58 7" /></svg></span>
+    </div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+  <script src="frames.js"></script>
+  <script>
+    const frames = [...document.querySelectorAll('.f')];
+    let turn = 0;
+    // Three frames change at a time, one in each column.
+    if (!calm) setInterval(() => {
+      for (let col = 0; col < 3; col++) {
+        const f = frames[((turn + col * 2) % 4) * 3 + col];
+        setEdit(f, EDITS[(EDITS.indexOf(f.dataset.edit) + 7) % 12]);
+      }
+      turn++;
+    }, 700);
+  </script>
+</body>
+</html>

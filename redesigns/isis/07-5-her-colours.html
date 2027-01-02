@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Her colours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* Black ink on papers in the colours of the photos: the chair, the painting, her jeans, the green rail. */
+    .sheet { background: #fff; display: grid; grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: auto 1fr; min-height: 100vh; }
+      .sheet { position: sticky; top: 0; height: 100vh; width: 50vh; align-content: start; }
+      .right { padding: var(--edge); }
+      .id { display: flex; flex-wrap: wrap; align-items: end; column-gap: 2.4vw; --big: 24vw; margin-bottom: var(--edge); }
+      .name { width: 100%; }
+      .when { margin: 0 0 2vw; }
+      .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { order: -1; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print sheet" role="img" aria-label="Contact sheet of the three photos of Isis, each printed in many different edits">
+      <span class="f" data-photo="chair" data-edit="copy" style="--paper:#f0c400"><img src="img/f-chair-copy.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="print" style="--paper:#fff"><img src="img/f-rope-print.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="blackout" style="--paper:#e5432f"><img src="img/f-stand-blackout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="drawing" style="--paper:#fff"><img src="img/f-chair-drawing.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="coarse" style="--paper:#6f9fd6"><img src="img/f-rope-coarse.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="solar" style="--paper:#fff"><img src="img/f-stand-solar.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="cutout" style="--paper:#4fae74"><img src="img/f-chair-cutout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="slant" style="--paper:#fff"><img src="img/f-rope-slant.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="ghost" style="--paper:#f0c400"><img src="img/f-stand-ghost.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="lines" style="--paper:#6f9fd6"><img src="img/f-chair-lines.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="cutout" style="--paper:#fff"><img src="img/f-rope-cutout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="copy" style="--paper:#e5432f"><img src="img/f-stand-copy.webp" width="480" height="720" alt="" /></span>
+    </div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+  <script src="frames.js"></script>
+  <script>
+    const frames = [...document.querySelectorAll('.f')];
+    let n = 0;
+    // The colours move along one frame at a time and each takes a new edit with it.
+    if (!calm) setInterval(() => {
+      const a = frames[(n * 5) % 12], b = frames[(n * 5 + 3) % 12], paper = f => f.style.getPropertyValue('--paper');
+      const keep = paper(a); a.style.setProperty('--paper', paper(b)); b.style.setProperty('--paper', keep);
+      for (const f of [a, b]) setEdit(f, EDITS[(EDITS.indexOf(f.dataset.edit) + 5) % 12]);
+      n++;
+    }, 800);
+  </script>
+</body>
+</html>

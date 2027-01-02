@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Light crossing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* A bar of light crosses the portrait and leaves the next photo behind it. Her name is in the yellow of the chair. */
+    h1 { color: #f0c400; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: 52vw; overflow: hidden; }
+      .print { position: absolute; left: 0; bottom: 0; width: 41vw; height: calc(100% - 7vw); display: flex; align-items: flex-end; justify-content: center; }
+      .print img { width: auto; height: calc(max(100vh, 52vw) - 7.5vw); max-width: none; }
+      .id { position: absolute; inset: var(--edge) 59vw 0 var(--edge); z-index: 1; --big: 21vw; display: grid; grid-template: auto 1fr / 1fr auto; }
+      .when { margin: 0; text-align: right; }
+      h1 { grid-row: 2; grid-column: 1 / -1; align-self: end; margin-bottom: -.5vw; white-space: nowrap; }
+      .photos { position: absolute; right: var(--gap); top: 50%; translate: 0 -50%; width: min(57vw, 145vh); }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .id { display: contents; } .print { margin: 16px 0 -34vw !important; } h1 { order: 1; position: relative; z-index: 1; margin-bottom: 24px; } .photos { order: 2; } .when { margin-top: 6px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/crossing-still.webp" /><img src="img/crossing.webp" width="866" height="1180" alt="Black and white print of Isis" /></picture></div>
+    <ol class="photos mosaic">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>

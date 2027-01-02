@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Thirty-six frames</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* A full roll. A wave of new edits crosses the sheet; point at a photo and its frames turn to clean prints. */
+    .sheet { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; padding: 5px; }
+    .photos li { cursor: pointer; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template: 100% / auto 1fr; height: 100vh; min-height: max(620px, 50vw); overflow: hidden; }
+      .sheet { --h: max(100vh, 620px, 50vw); height: 100%; width: calc((var(--h) - 35px) / 6 * 2 / 3 * 6 + 35px); max-width: 52vw; align-content: center; }
+      .right { display: flex; flex-direction: column; justify-content: space-between; padding: var(--edge); }
+      .id { --big: min(17vw, 34vh); }
+      .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); width: min(100%, 94vh); }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { order: -1; } .sheet { gap: 3px; padding: 3px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print sheet" role="img" aria-label="Contact sheet of the three photos of Isis, each printed in many different edits">
+      <span class="f" data-photo="chair" data-edit="print"><img src="img/f-chair-print.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="cutout"><img src="img/f-rope-cutout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="copy"><img src="img/f-stand-copy.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="solar"><img src="img/f-chair-solar.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="lines"><img src="img/f-rope-lines.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="ground"><img src="img/f-stand-ground.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="solar"><img src="img/f-rope-solar.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="lines"><img src="img/f-stand-lines.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="ground"><img src="img/f-chair-ground.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="blackout"><img src="img/f-rope-blackout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="negative"><img src="img/f-stand-negative.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="drawing"><img src="img/f-chair-drawing.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="blackout"><img src="img/f-stand-blackout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="negative"><img src="img/f-chair-negative.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="drawing"><img src="img/f-rope-drawing.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="coarse"><img src="img/f-stand-coarse.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="ghost"><img src="img/f-chair-ghost.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="slant"><img src="img/f-rope-slant.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="coarse"><img src="img/f-chair-coarse.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="ghost"><img src="img/f-rope-ghost.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="slant"><img src="img/f-stand-slant.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="print"><img src="img/f-chair-print.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="cutout"><img src="img/f-rope-cutout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="copy"><img src="img/f-stand-copy.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="print"><img src="img/f-rope-print.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="cutout"><img src="img/f-stand-cutout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="copy"><img src="img/f-chair-copy.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="solar"><img src="img/f-rope-solar.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="lines"><img src="img/f-stand-lines.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="ground"><img src="img/f-chair-ground.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="solar"><img src="img/f-stand-solar.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="lines"><img src="img/f-chair-lines.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="ground"><img src="img/f-rope-ground.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="stand" data-edit="blackout"><img src="img/f-stand-blackout.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="chair" data-edit="negative"><img src="img/f-chair-negative.webp" width="480" height="720" alt="" /></span>
+      <span class="f" data-photo="rope" data-edit="drawing"><img src="img/f-rope-drawing.webp" width="480" height="720" alt="" /></span>
+    </div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+  <script src="frames.js"></script>
+  <script>
+    const frames = [...document.querySelectorAll('.f')];
+    const photos = [...document.querySelectorAll('.photos li')], names = ['chair', 'rope', 'stand'];
+    let wave = 0, held = null;
+    if (!calm) setInterval(() => {
+      wave = (wave + 1) % 16;
+      frames.forEach((f, i) => {
+        if (i % 6 + Math.floor(i / 6) !== wave || held) return;
+        setEdit(f, EDITS[(EDITS.indexOf(f.dataset.edit) + 5) % 12]);
+      });
+    }, 260);
+    photos.forEach((li, k) => {
+      li.onpointerenter = () => { held = names[k]; frames.forEach(f => setEdit(f, f.dataset.photo === held ? 'print' : 'negative')); };
+      li.onpointerleave = () => { held = null; frames.forEach((f, i) => setEdit(f, EDITS[(i * 7 + Math.floor(i / 6) * 3) % 12])); };
+    });
+  </script>
+</body>
+</html>

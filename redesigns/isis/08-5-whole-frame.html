@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Whole frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* The full, uncropped photo printed as tall as the screen, wall and all. Red from the painting behind her. */
+    h1 { color: #e0301e; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: auto 1fr; min-height: 100vh; }
+      .print { position: sticky; top: 0; height: 100vh; }
+      .print img { width: auto; height: 100%; max-width: none; }
+      .right { padding: var(--edge) var(--edge) var(--edge) 0; }
+      .id { position: relative; z-index: 1; --big: 25vw; margin: 0 0 var(--edge) var(--edge); }
+      h1 { margin-left: -8vw; white-space: nowrap; }
+      .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-left: var(--edge); }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { display: contents; } .name { order: 0; } .print { order: 1; margin: 16px -20px -20vw !important; } h1 { order: 2; position: relative; } .when { order: 3; margin-bottom: 24px; } .photos { order: 4; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/frame-still.webp" /><img src="img/frame.webp" width="880" height="1320" alt="Black and white print of Isis" /></picture></div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+</body>
+</html>

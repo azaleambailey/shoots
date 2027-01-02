@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Daylight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* The same big portrait on white paper, with soft light moving over her face. */
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: 53vw; overflow: hidden; }
+      .id { position: absolute; left: var(--edge); top: var(--edge); --big: 12vw; display: grid; grid-template-columns: auto auto; column-gap: 1.6vw; align-items: end; }
+      .name { grid-column: 1 / -1; }
+      .when { margin: 0 0 .9vw; font-size: clamp(13px, 1.12vw, 18px); white-space: nowrap; }
+      .print { position: absolute; left: 0; bottom: 0; width: 41vw; }
+      .print { height: calc(100% - 15.5vw); display: flex; justify-content: center; align-items: flex-end; }
+      .print img { width: auto; height: max(calc(100vh - 15.5vw), 37.5vw); max-width: none; }
+      .photos { position: absolute; right: var(--gap); top: 50%; translate: 0 -50%; width: min(57vw, 145vh); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    </header>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/day-still.webp" /><img src="img/day.webp" width="865" height="1180" alt="Black and white print of Isis" /></picture></div>
+    <ol class="photos mosaic">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>
