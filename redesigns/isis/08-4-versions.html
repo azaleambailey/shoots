@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Light crossing, fonts and colours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <!-- Only the letters of "Isis" are loaded from these. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@1,900&family=Caveat+Brush&family=Gravitas+One&family=Bagel+Fat+One&family=Pinyon+Script&family=Rubik+Dirt&family=Shrikhand&family=Syne:wght@800&family=UnifrakturCook:wght@700&text=Isis&display=block" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* One page, many versions. The address picks them: #font-colour-photo, e.g. #bodoni-red-rope. #mix shows the controls. */
+    .page { --unit: 1vw; }
+    .print { z-index: 1; }
+    h1 { position: relative; z-index: 2; white-space: nowrap; width: fit-content; }
+    .page #isis { font-size: calc(var(--unit) * var(--size)) !important; }
+    .behind h1 { z-index: 0; }
+    h1.outline { -webkit-text-stroke: .05em #141414; paint-order: stroke fill; }
+    h1.fade { background: linear-gradient(100deg, #f0c400 15%, #ff6a2b 50%, #e5147d 90%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+    #mix { display: none; }
+    .mixing #mix { display: flex; flex-wrap: wrap; gap: 8px 18px; position: fixed; z-index: 9; right: 14px; bottom: 14px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 16px; background: #fff; border: 1px solid #141414; }
+    #mix label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+    #mix select { height: 44px; padding: 0 8px; border: 1px solid #141414; border-radius: 0; background: #fff; color: inherit; font: 400 16px Arimo, Arial, sans-serif; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: 52vw; overflow: hidden; }
+      .print { position: absolute; left: 0; bottom: 0; width: 41vw; height: calc(100% - 7vw); display: flex; align-items: flex-end; justify-content: center; }
+      .print img { width: auto; height: calc(max(100vh, 52vw) - 7.5vw); max-width: none; }
+      .name { position: absolute; z-index: 2; left: var(--edge); top: var(--edge); }
+      .when { position: absolute; z-index: 2; right: 59vw; top: var(--edge); margin: 0; text-align: right; }
+      h1 { position: absolute; left: var(--edge); bottom: 1.6vw; margin: 0; }
+      .photos { position: absolute; right: var(--gap); top: 50%; translate: 0 -50%; width: min(57vw, 145vh); }
+    }
+    @media (max-width: 800px) {
+      .page { --unit: 2.35vw; display: flex !important; flex-direction: column; }
+      .print { margin: 16px 0 -34vw !important; position: relative !important; }
+      h1 { order: 1; margin: 0 0 30px; }
+      .photos { order: 2; }
+      .when { margin-top: 6px; }
+      .mixing .page { padding-bottom: 130px !important; }
+      .mixing #mix { flex-wrap: nowrap; gap: 8px; left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; padding: 8px; }
+      #mix label { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; font-size: 13px; }
+      #mix select { width: 100%; padding: 0 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+    <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/crossing-still.webp" /><img src="img/crossing.webp" width="866" height="1180" alt="Black and white print of Isis" /></picture></div>
+    <h1 id="isis" aria-label="Isis">Isis</h1>
+    <ol class="photos mosaic" id="photos"></ol>
+  </main>
+  <form id="mix">
+    <label for="font">Font <select id="font"></select></label>
+    <label for="colour">Colour <select id="colour"></select></label>
+    <label for="big">Big photo <select id="big"></select></label>
+  </form>
+  <script>
+  {
+    // size: in hundredths of the page width. drop: how far the empty space under the letters is pulled down, in em.
+    const fonts = {
+      gabarito: ["Gabarito","900 SIZE Gabarito, sans-serif",24.1,0.14,0.04],
+      anton: ["Anton","400 SIZE Anton, Impact, sans-serif",20.3,0.142,0.03],
+      bodoni: ["Bodoni italic","italic 900 SIZE 'Bodoni Moda', Didot, serif",18.7,0.152,-0.045],
+      wide: ["Syne, extra wide","800 SIZE Syne, sans-serif",14.5,0.137,0.085],
+      gravitas: ["Gravitas","400 SIZE 'Gravitas One', serif",13.2,0.142,0.045],
+      groovy: ["Shrikhand","400 SIZE Shrikhand, serif",17.1,0.157,-0.03],
+      script: ["Pinyon script","400 SIZE 'Pinyon Script', cursive",22.2,0.147,-0.005],
+      brush: ["Caveat brush","400 SIZE 'Caveat Brush', cursive",27.9,0.112,0.015],
+      gothic: ["Blackletter","700 SIZE UnifrakturCook, serif",21.2,0.177,0.01],
+      ink: ["Worn ink","400 SIZE 'Rubik Dirt', sans-serif",18.5,0.137,0.045],
+      soft: ["Soft and round","400 SIZE 'Bagel Fat One', sans-serif",22.1,0.147,0.03],
+    };
+    const colours = {
+      yellow: ['Chair yellow', '#f0c400'], red: ['Painting red', '#e0301e'], blue: ['Denim blue', '#2b6cc4'], green: ['Rail green', '#12935a'],
+      copper: ['Hair copper', '#b4561c'], pink: ['Riso pink', '#ff48a5'], orange: ['Orange', '#ff6a13'], outline: ['White, black outline', '#fff'],
+      four: ['Four colours', ['#f0c400', '#e0301e', '#2b6cc4', '#12935a']], under: ['Pink under her', '#ff48a5'], fade: ['Yellow to pink', '#ff6a2b'],
+    };
+    const photos = {
+      rope: ['With the rope', 2, 'Isis crouched on a paint-chipped table, holding a rope against her knee'],
+      stand: ['Standing', 3, 'Isis standing with her hands at the waist of her jeans, in front of a red painting'],
+      chair: ['On the chair', 1, 'Isis sitting backwards on a yellow chair, looking up to one side'],
+    };
+    const $ = id => document.getElementById(id), word = $('isis');
+    let now = ['bodoni', 'red', 'rope'];
+    function show() {
+      const [f, c, p] = now, [, css, size, drop, left] = fonts[f], colour = colours[c][1];
+      word.style.cssText = `font: ${css.replace('SIZE', '10px/1')}; --size: ${size}; letter-spacing: 0; translate: ${-left}em ${drop}em;`;
+      if (f === 'script' && c !== 'outline') word.style.webkitTextStroke = '.014em';
+      word.className = c === 'outline' || c === 'fade' ? c : '';
+      if (Array.isArray(colour)) word.innerHTML = [...'Isis'].map((l, i) => `<span style="color:${colour[i]}">${l}</span>`).join('');
+      else { word.textContent = 'Isis'; word.style.color = colour; }
+      document.querySelector('.page').classList.toggle('behind', c === 'under');
+      const order = [p, ...['chair', 'rope', 'stand'].filter(k => k !== p)];
+      $('photos').innerHTML = order.map(k => `<li><img src="img/isis-${photos[k][1]}.webp" width="1333" height="2000" alt="${photos[k][2]}" /></li>`).join('');
+    }
+    for (const [id, list] of [['font', fonts], ['colour', colours], ['big', photos]]) $(id).innerHTML = Object.entries(list).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+    ['font', 'colour', 'big'].forEach((id, i) => { $(id).onchange = e => { now[i] = e.target.value; show(); }; });
+    function read() {
+      const want = location.hash.slice(1).split('-');
+      document.body.classList.toggle('mixing', want[0] === 'mix');
+      if (want[0] === 'mix') want.shift();
+      [fonts, colours, photos].forEach((list, i) => { if (list[want[i]]) now[i] = want[i]; });
+      ['font', 'colour', 'big'].forEach((id, i) => { $(id).value = now[i]; });
+      show();
+    }
+    addEventListener('hashchange', read); read();
+  }
+  </script>
+</body>
+</html>
