@@ -1,14 +1,15 @@
 /* Homepage only. The shoot pages use styles.css. */
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: #141414; font: 400 16px/1.4 Arimo, Helvetica, Arial, sans-serif; }
+/* Gabarito is the closest web font to the lettering in the Azalea Bailey logo. */
+body { margin: 0; background: #fff; color: #141414; font: 400 16px/1.4 Gabarito, Helvetica, Arial, sans-serif; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
 
 .poster { position: relative; height: 100vh; height: 100dvh; min-height: 680px; max-height: 1100px; overflow: hidden; --left: clamp(18px, 5.6vw, 92px); }
-h1 { position: absolute; left: var(--left); top: clamp(24px, 5.6vh, 60px); margin: 0; font-weight: 700; font-size: clamp(40px, 4.6vw, 72px); line-height: .98; letter-spacing: -.04em; }
-.info { position: absolute; left: var(--left); top: calc(clamp(24px, 5.6vh, 60px) + clamp(40px, 4.6vw, 72px) * 1.96 + 30px); width: 330px; z-index: 3; }
+h1 { position: absolute; left: var(--left); top: clamp(24px, 5.6vh, 60px); margin: 0; font-weight: 900; font-size: clamp(40px, 4.6vw, 72px); line-height: .9; letter-spacing: .01em; text-transform: uppercase; }
+.info { position: absolute; left: var(--left); top: calc(clamp(24px, 5.6vh, 60px) + clamp(40px, 4.6vw, 72px) * 1.8 + 30px); width: 330px; z-index: 3; }
 dl { display: grid; grid-template-columns: 92px 1fr; gap: 13px 0; margin: 0; font-size: 15px; }
-dt { font-weight: 700; }
+dt { font-weight: 800; }
 dd { margin: 0; }
 dd a { display: block; width: fit-content; text-decoration: none; }
 dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
