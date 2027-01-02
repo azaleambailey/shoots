@@ -49,6 +49,10 @@
     .face { --n: clamp(26px, 2.9vw, 56px); --d: clamp(14px, 1.1vw, 21px); }
     .face .name { right: var(--edge); top: var(--o); text-align: right; }
     .face .when { right: var(--edge); top: calc(var(--o) + var(--n) * 2.1); text-align: right; }
+    .page .name .by { display: none; }
+    .light { --drop: 9vw; }
+    .page.light .name .by { display: block; margin-bottom: .1em; font-size: .62em; line-height: 1; text-transform: none; }
+    .light .when { top: calc(var(--o) + var(--n) * 2.75); }
     .curve .name, .curve .when { display: none; }
     #along { display: none; }
     .curve #along { display: block; position: absolute; z-index: 2; top: 0; left: var(--x); width: var(--w); height: var(--h); overflow: visible; }
@@ -107,6 +111,8 @@
       .sides { --h: 99vw; --x: calc((var(--c) - var(--w)) / 2 + 2vw); --n: 4.4vw; --d: 12.5px; }
       .upright { --n: 5.4vw; --h: 116vw; }
       .face { --h: 124vw; --x: -1vw; }
+      .light { --o: 15.2vw; --h: 120vw; }
+      .light .when { top: calc(var(--o) + var(--n) * 2.65); }
       .curve { --h: 126vw; --x: 1vw; }
       .face { --n: 8vw; --d: 13px; }
       #along .small { font-size: 35px; }
@@ -119,7 +125,7 @@
 </head>
 <body>
   <main class="page">
-    <p class="name"><a href="https://azaleambailey.github.io/shoots/"><span>Azalea</span> <span>Bailey</span></a></p>
+    <p class="name"><span class="by">by </span><a href="https://azaleambailey.github.io/shoots/"><span>Azalea</span> <span>Bailey</span></a></p>
     <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
     <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/crossing-still.webp" /><img src="img/crossing.webp" width="866" height="1180" alt="Black and white print of Isis" /></picture>
       <svg id="along" viewBox="0 0 805 1280" role="group" aria-label="Azalea Bailey, Santa Reparata International School of Art, Florence, Italy, December 7, 2025">
