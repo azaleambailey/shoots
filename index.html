@@ -50,7 +50,6 @@
       <video id="riso" src="home/riso.mp4" poster="home/riso-poster.webp" width="1080" height="1350" muted loop playsinline preload="auto"
         aria-label="Black and white risoprint animation of Azalea Bailey and the people they photograph, over the Azalea Bailey logo"></video>
       <img id="loop" alt="" hidden />
-      <button type="button" id="toggle">Play</button>
     </div>
 
     <div class="figures">
@@ -61,23 +60,17 @@
 
   <script>
     const video = document.getElementById('riso');
-    const toggle = document.getElementById('toggle');
     const loop = document.getElementById('loop');
-    const label = () => { toggle.textContent = video.paused && loop.hidden ? 'Play' : 'Pause'; };
-    // iPhones in Low Power Mode refuse to start videos on their own, but still play animated images.
-    const useLoop = (error) => {
-      if (error.name === 'NotAllowedError') { loop.src = 'home/riso-loop.webp'; loop.hidden = false; }
-      label();
-    };
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
-    toggle.addEventListener('click', () => {
-      if (!loop.hidden) { loop.hidden = true; label(); }
-      else if (video.paused) video.play().catch(label);
-      else video.pause();
+    const start = () => video.play().catch((error) => {
+      // iPhones in Low Power Mode refuse to start videos on their own, but still play animated images.
+      if (error.name === 'NotAllowedError' && loop.hidden) { loop.src = 'home/riso-loop.webp'; loop.hidden = false; }
     });
-    // People who ask their device for less motion get the still print and can press Play.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(useLoop);
+    // People who ask their device for less motion get the still print.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      start();
+      // Some phones pause the video when the page is in the background.
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && loop.hidden && video.paused) start(); });
+    }
   </script>
 </body>
 </html>
