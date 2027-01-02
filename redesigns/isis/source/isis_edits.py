@@ -1,7 +1,7 @@
 """The contact sheet frames (each full photo printed in twelve edits) and the big daylight portraits.
 Same working folder as isis_riso.py. usage: python isis_edits.py OUTDIR [frames] [light names...]"""
 import sys,os,numpy as np
-from PIL import Image
+from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 from multiprocessing import Pool
 from isis_riso import load,crop,size,half,screen,key,grain,grid,ss,rz,save,BOX
@@ -71,9 +71,9 @@ def L_solid():
     o=dict(lossless=True,quality=60,method=4); L[0].save(f'{OUT}/crossing-solid.webp',save_all=True,append_images=L[1:],duration=D,loop=0,**o); L[7].save(f'{OUT}/crossing-solid-still.webp',**o); print('solid',os.path.getsize(f'{OUT}/crossing-solid.webp')//1024)
 def solid(ink,m):
     v=255-235*np.clip(ink/np.maximum(m,.01),0,1); return Image.merge('LA',[Image.fromarray((np.round((v-20)/47)*47+20).clip(20,255).astype('uint8')),Image.fromarray((np.round(m*5)/5*255).astype('uint8'))]).convert('RGBA')
-def one(out,photo,box,med,tall):
+def one(out,photo,box,med,tall,fix=None):
     """one pose: a bar of light crosses and she is printed again with the dots at another angle"""
-    g,a=size(crop(photo,box,med),tall); H,W=g.shape; yy,xx=grid(H,W); K=key(a); V=[half(g,a,4.8),half(g,a,4.8,75)]; L=[];D=[]
+    g,a=size(crop(photo,box,med),tall); g=fix(g,a) if fix else g; H,W=g.shape; yy,xx=grid(H,W); K=key(a); V=[half(g,a,4.8),half(g,a,4.8,75)]; L=[];D=[]
     for k in range(2):
         for i in range(8):
             if i<7: e=(i+1)/8*(W+500)-250; x=xx+.25*(yy-H/2); w=np.clip((e-x)/6,0,1); band=1-.9*np.exp(-((x-e)/70)**2)
@@ -81,6 +81,20 @@ def one(out,photo,box,med,tall):
             ink=grain((V[k]*w+V[k-1]*(1-w))*band,k*9+i); L.append(solid(ink,np.maximum(K,ink))); D.append(90 if i<7 else 2200)
     o=dict(lossless=True,quality=60,method=4); L[0].save(f'{OUT}/{out}.webp',save_all=True,append_images=L[1:],duration=D,loop=0,**o); L[7].save(f'{OUT}/{out}-still.webp',**o); print(out,L[0].size,os.path.getsize(f'{OUT}/{out}.webp')//1024)
 def L_perch(): one('perch','perch',(150,300,1470,2400),.45,1280)  # DSC_0501, head in her hand
+def blob(pts,shape,soft):
+    im=Image.new('L',shape[::-1]); ImageDraw.Draw(im).polygon(pts,fill=255); return nd.gaussian_filter(np.asarray(im)/255.,soft)
+def lit(g,a):
+    """light on her face, and pale jeans against a solid black shirt"""
+    H,W=g.shape; c=np.asarray(Image.open('perch.png').convert('RGB').crop((150,300,1470,2400)).resize((W,H),Image.LANCZOS))/255.; r,b=c[...,0],c[...,2]; L=c.mean(2); yy,xx=grid(H,W); G=nd.gaussian_filter
+    skin=np.clip((G(r-b,1.5)-.035)/.05,0,1)
+    face=blob([(188,178),(215,120),(270,92),(330,100),(372,150),(392,230),(388,300),(345,362),(295,380),(245,350),(205,290),(186,230)],(H,W),7)*skin
+    low=G(g*face,26)/(G(face,26)+1e-3); f=np.clip(g+.62*(.80-low),0,1); f=np.clip(f+.35*(f-G(f,5)),0,1); g=g*(1-face)+f*face
+    cool=(G(b-r,2)/(G(L,2)+.03)>.10)&(yy>600)&(yy<1030)&(a>.5); cool=nd.binary_closing(cool,iterations=5); l,n=nd.label(cool); z=nd.sum(cool,l,range(1,n+1)); cool=nd.binary_fill_holes(np.isin(l,1+np.flatnonzero(z>1500)))
+    j=G(cool.astype(float),1.2); base=G(L,1); t=np.clip(base/.62,0,1)**.62; t=np.clip(.16+.92*t+1.6*(L-G(L,7)),0,1); g=g*(1-j)+t*j
+    shirt=(G(L,1.5)<.11)&(abs(G(r-b,2))<.03)&(yy>335)&(yy<870)&~cool&(xx>270); shirt=nd.binary_opening(shirt,iterations=3); q=G(shirt.astype(float),1.2); g=g*(1-q)
+    if os.environ.get('SHOW'): Image.fromarray((np.dstack([face,j,q])*255).astype('uint8')).save('masks.png')
+    return g
+def L_light(): one('perch-light','perch',(150,300,1470,2400),.45,1280,lit)  # DSC_0501 with a brighter face and jeans
 def L_pose(): one('chair-solid','chair',(330,420,1130,1510),.47,1180)
 def L_frame():
     g0=np.asarray(Image.open('stand.png').convert('L').resize((880,1320),Image.LANCZOS))/255.; lo,hi=np.percentile(g0,[1,99.3]); g=np.clip((g0-lo)/(hi-lo),0,1)**.72; g=np.clip(g+.5*(g-nd.gaussian_filter(g,14)),0,1); H,W=g.shape; yy,xx=grid(H,W); F=[]

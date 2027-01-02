@@ -139,10 +139,10 @@
   <script>
   {
     const looks = { under: 'Black, under her', behind: 'Black, behind her', front: 'Black, in front of her', low: 'Behind her, text at the bottom', over: 'Black, over her', block: 'White on a black block', outline: 'White, black outline',
-      beside: 'Text beside her face', sides: 'Text either side of her', upright: 'Text up her sides', sent: 'Head in hand', face: 'Head in hand, text by her face', curve: 'Head in hand, text along her back' };
+      beside: 'Text beside her face', sides: 'Text either side of her', upright: 'Text up her sides', sent: 'Head in hand', face: 'Head in hand, text by her face', light: 'Head in hand, more light', curve: 'Head in hand, text along her back' };
     const tall = 'Santa Reparata<br />International<br />School of Art<br />Florence, Italy<br />December 7, 2025';
-    const details = { beside: tall, face: tall, sides: '<span>Santa Reparata<br />International<br />School of Art</span><span>Florence,<br />Italy<br />December 7,<br />2025</span>' };
-    const around = ['beside', 'sides', 'upright', 'face', 'curve'], solid = ['behind', 'low', 'beside', 'sides', 'upright'], perch = ['sent', 'face', 'curve'];
+    const details = { beside: tall, face: tall, light: tall, sides: '<span>Santa Reparata<br />International<br />School of Art</span><span>Florence,<br />Italy<br />December 7,<br />2025</span>' };
+    const around = ['beside', 'sides', 'upright', 'face', 'light', 'curve'], solid = ['behind', 'low', 'beside', 'sides', 'upright'], perch = ['sent', 'face', 'light', 'curve'];
     const photos = {
       rope: ['With the rope', 2, 'Isis crouched on a paint-chipped table, holding a rope against her knee'],
       stand: ['Standing', 3, 'Isis standing with her hands at the waist of her jeans, in front of a red painting'],
@@ -152,11 +152,11 @@
     const page = document.querySelector('.page'), name = document.querySelector('.name'), when = document.querySelector('.when'), usual = when.innerHTML;
     let look = 'under', big = 'rope';
     function show() {
-      page.className = `page ${look}${look === 'sent' ? ' behind' : ''}${around.includes(look) ? ' around' : ''}`;
+      page.className = `page ${look}${look === 'sent' ? ' behind' : look === 'light' ? ' face' : ''}${around.includes(look) ? ' around' : ''}`;
       if (around.includes(look)) document.querySelector('.print').append(name, when); else page.prepend(name, when);
       when.innerHTML = details[look] || usual;
       // Only the versions with the name behind her need the print with white paper inside her outline.
-      const file = perch.includes(look) ? 'img/perch' : look === 'sides' ? 'img/chair-solid' : solid.includes(look) ? 'img/crossing-solid' : 'img/crossing';
+      const file = look === 'light' ? 'img/perch-light' : perch.includes(look) ? 'img/perch' : look === 'sides' ? 'img/chair-solid' : solid.includes(look) ? 'img/crossing-solid' : 'img/crossing';
       document.querySelector('.print source').srcset = `${file}-still.webp`; const print = document.querySelector('.print img'); print.src = `${file}.webp`; print.width = perch.includes(look) ? 805 : 866; print.height = perch.includes(look) ? 1280 : 1180;
       const order = [big, ...['chair', 'rope', 'stand'].filter(k => k !== big)];
       $('photos').innerHTML = order.map(k => `<li><img src="img/isis-${photos[k][1]}.webp" width="1333" height="2000" alt="${photos[k][2]}" /></li>`).join('');
