@@ -19,6 +19,10 @@
     .outline h1 { color: #fff; -webkit-text-stroke: .05em #141414; paint-order: stroke fill; }
     .behind h1 { z-index: 0; }
     .block h1 { color: #fff; }
+    /* She fades into the paper so that the solid black letters in front of her stay clear. */
+    .front .print { -webkit-mask-image: linear-gradient(#000 var(--from), transparent var(--to)); mask-image: linear-gradient(#000 var(--from), transparent var(--to)); }
+    .front { --from: 60%; --to: 88%; }
+    .low h1 { z-index: 0; }
     #mix { display: none; }
     .mixing #mix { display: flex; gap: 8px 18px; position: fixed; z-index: 9; right: 14px; bottom: 14px; padding: 10px 16px; background: #fff; border: 1px solid #141414; }
     #mix label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
@@ -35,6 +39,11 @@
       .under .print img, .block .print img { height: calc(var(--tall) - 24.2vw); }
       .block::before { content: ""; position: absolute; left: 0; bottom: 0; width: 41vw; height: 17.2vw; background: #141414; }
       .block h1 { bottom: 1.5vw; }
+      .low h1 { bottom: auto; top: calc(var(--edge) - .2vw); }
+      .low .print { bottom: calc(var(--edge) + 94px); }
+      .low .print img { height: calc(var(--tall) - 2 * var(--edge) - 92px - 7.6vw); }
+      .low .name { top: auto; bottom: calc(var(--edge) + 70px - clamp(24px, 2.3vw, 44px)); }
+      .low .when { top: auto; bottom: var(--edge); }
       .behind h1 { bottom: auto; top: calc(var(--edge) + 78px); }
       .behind .print img { height: calc(var(--tall) - var(--edge) - 78px - 6.6vw); }
     }
@@ -50,6 +59,11 @@
       .block h1 { width: auto; margin: 0 -20px 20px; padding: 5vw 18px 6vw; background: #141414; }
       .behind h1 { order: 0; margin: 22px 0 0 -1.5vw; }
       .behind .print { margin: -15vw 0 28px !important; order: 1; }
+      .low h1 { order: 0; margin: 4px 0 0 -1.5vw; }
+      .low .print { order: 1; margin: -15vw 0 16px !important; }
+      .low .name { order: 2; }
+      .low .when { order: 2; margin-bottom: 28px; }
+      .low .photos { order: 3; }
       .mixing .page { padding-bottom: 130px !important; }
       .mixing #mix { left: 12px; right: 12px; bottom: 12px; padding: 8px; }
       #mix label { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; font-size: 13px; }
@@ -72,7 +86,7 @@
   </form>
   <script>
   {
-    const looks = { under: 'Black, under her', behind: 'Black, behind her', over: 'Black, over her', block: 'White on a black block', outline: 'White, black outline' };
+    const looks = { under: 'Black, under her', behind: 'Black, behind her', front: 'Black, in front of her', low: 'Behind her, text at the bottom', over: 'Black, over her', block: 'White on a black block', outline: 'White, black outline' };
     const photos = {
       rope: ['With the rope', 2, 'Isis crouched on a paint-chipped table, holding a rope against her knee'],
       stand: ['Standing', 3, 'Isis standing with her hands at the waist of her jeans, in front of a red painting'],
@@ -83,7 +97,7 @@
     function show() {
       document.querySelector('.page').className = `page ${look}`;
       // Only the version with the name behind her needs the print with white paper inside her outline.
-      const file = look === 'behind' ? 'img/crossing-solid' : 'img/crossing';
+      const file = look === 'behind' || look === 'low' ? 'img/crossing-solid' : 'img/crossing';
       document.querySelector('.print source').srcset = `${file}-still.webp`; document.querySelector('.print img').src = `${file}.webp`;
       const order = [big, ...['chair', 'rope', 'stand'].filter(k => k !== big)];
       $('photos').innerHTML = order.map(k => `<li><img src="img/isis-${photos[k][1]}.webp" width="1333" height="2000" alt="${photos[k][2]}" /></li>`).join('');
