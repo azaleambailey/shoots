@@ -1,4 +1,4 @@
-/* Homepage only. The shoot pages use styles.css. */
+/* Homepage, and the base type and list styles for the portrait pages (see shoot.css). The galleries in shoots.html use styles.css. */
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: #141414; font: 400 16px/1.4 Arimo, Helvetica, Arial, sans-serif; }
 a { color: inherit; }

@@ -14,44 +14,53 @@
   <title>Nefer — Azalea Bailey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
   <link rel="icon" href="photos/bio/web_icon.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home/home.css" />
+  <link rel="stylesheet" href="home/shoot.css" />
 </head>
-<body class="subject-page">
+<body>
+  <main class="shoot">
+    <div class="side">
+      <p class="logo"><a href="index.html">Azalea<br />Bailey</a></p>
+      <dl>
+        <dt>Portraits of</dt>
+        <dd><h1>Nefer</h1></dd>
+      </dl>
+      <dl>
+        <dt>Shoots</dt>
+        <dd class="two">
+          <a href="isis.html">Isis</a>
+          <a href="dara.html">Dara</a>
+          <a href="nina.html">Nina</a>
+          <a href="nefer.html" aria-current="page">Nefer</a>
+          <a href="orjowan.html">Orjowan</a>
+          <a href="shoots.html#graduation">Graduation</a>
+        </dd>
+        <dt>Say hello</dt>
+        <dd>
+          <a href="https://www.instagram.com/azalea.maharani/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/azaleambailey/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:azalea.mbailey@berkeley.edu">azalea.mbailey@berkeley.edu</a>
+        </dd>
+      </dl>
+      <img class="print" src="home/scarf-2.webp" width="1245" height="1071" alt="" />
+    </div>
 
-  <nav class="nav-minimal">
-    <ul class="nav-minimal-tabs">
-      <li><a href="index.html" class="nav-tab">Azalea Bailey</a></li>
-      <li><a href="shoots.html#portraiture" class="nav-tab active">Portraiture</a></li>
-      <li><a href="shoots.html#graduation" class="nav-tab">Graduation</a></li>
-    </ul>
-  </nav>
-
-  <ul class="minimal-name-list ab-contact">
-    <li><a href="https://www.instagram.com/azalea.maharani/" target="_blank" rel="noopener">Instagram</a></li>
-    <li><a href="https://www.linkedin.com/in/azaleambailey/" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:azalea.mbailey@berkeley.edu">azalea.mbailey@berkeley.edu</a></li>
-  </ul>
-
-  <section class="gallery-section subject-section">
-    <p class="subject-name">Nefer</p>
-    <div style="display: flex; align-items: flex-start; gap: 2rem; max-width: 1320px; margin: 0 auto;">
-      <div class="portrait-grid" style="max-width: none; margin: 0; padding-left: 0; justify-content: flex-start; flex: 1;">
-        <div class="photo-slot portrait" style="aspect-ratio: 4508 / 6755;"><img src="photos/portraiture/nefer/Azalea09-4.jpg" alt="Nefer portrait" /></div>
-        <div class="photo-slot landscape" style="width: 520px;"><img src="photos/portraiture/nefer/light-3.jpg" alt="Nefer portrait" /></div>
-        <div class="photo-slot portrait" style="width: 200px;"><img src="photos/portraiture/nefer/DSC_0312 copy-3.jpg" alt="Nefer portrait" /></div>
-        <div class="photo-slot landscape" style="aspect-ratio: 5279 / 4000; align-self: flex-start;"><img src="photos/portraiture/nefer/DSC_0281 copy-6.jpg" alt="Nefer portrait" /></div>
-        <div class="photo-slot portrait" style="align-self: flex-start;"><img src="photos/portraiture/nefer/DSC_0322 copy-3.jpg" alt="Nefer portrait" /></div>
-        <div class="photo-slot landscape" style="aspect-ratio: 5344 / 3517; align-self: flex-start;"><img src="photos/portraiture/nefer/Azalea13-4.jpg" alt="Nefer portrait" /></div>
+    <div class="photos">
+      <div class="set">
+        <div class="row end">
+          <img style="--w: 260; aspect-ratio: 4508 / 6755;" src="photos/portraiture/nefer/Azalea09-4.jpg" alt="Nefer portrait" />
+          <img style="--w: 520; aspect-ratio: 3 / 2;" src="photos/portraiture/nefer/light-3.jpg" alt="Nefer portrait" />
+          <img style="--w: 200; aspect-ratio: 2 / 3;" src="photos/portraiture/nefer/DSC_0312 copy-3.jpg" alt="Nefer portrait" />
+        </div>
+        <div class="row">
+          <img style="--w: 400; aspect-ratio: 5279 / 4000;" src="photos/portraiture/nefer/DSC_0281 copy-6.jpg" alt="Nefer portrait" />
+          <img style="--w: 260; aspect-ratio: 2 / 3;" src="photos/portraiture/nefer/DSC_0322 copy-3.jpg" alt="Nefer portrait" />
+          <img style="--w: 400; aspect-ratio: 5344 / 3517;" src="photos/portraiture/nefer/Azalea13-4.jpg" alt="Nefer portrait" />
+        </div>
       </div>
     </div>
-  </section>
-
-<script>
-  window.addEventListener('scroll', () => {
-    document.querySelector('.ab-contact')?.classList.toggle('scrolled', window.scrollY > 50);
-  });
-</script>
+  </main>
 </body>
 </html>

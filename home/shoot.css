@@ -1,0 +1,34 @@
+/* Portrait pages (isis, dara, nina, nefer, orjowan). Loaded after home.css, which sets the type, colours and list. */
+.shoot { display: grid; grid-template-columns: 330px minmax(0, 1200px); column-gap: clamp(28px, 4vw, 72px); padding: 0 3vw 0 clamp(18px, 5.6vw, 92px); }
+.side { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; padding: clamp(24px, 5.6vh, 60px) 0 4.5vh; }
+.logo { margin: 0 0 30px; font: 900 clamp(40px, 4.6vw, 72px)/.9 Gabarito, Helvetica, Arial, sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.logo a { text-decoration: none; }
+.shoot h1 { position: static; font: inherit; letter-spacing: 0; text-transform: none; }
+.side dl + dl { margin-top: 13px; }
+.shoot [aria-current] { font-weight: 700; }
+.print { display: block; width: 300px; height: auto; margin-top: auto; }
+@media (max-height: 819px) and (min-width: 901px) { .print { display: none; } }
+
+/* Photos. --w is each photo's share of its row, so every layout scales as one piece. */
+.photos { display: grid; gap: 90px; padding: clamp(24px, 5.6vh, 60px) 0 60px; }
+.photos img { display: block; width: 100%; object-fit: cover; }
+.set, .col { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: flex-start; gap: 10px; }
+.row.end { align-items: flex-end; }
+.row.mid { align-items: center; }
+.row > * { flex: var(--w, 1) 1 0; min-width: 0; }
+.right { margin-left: auto; }
+
+@media (max-width: 900px) {
+  .shoot { display: flex; flex-direction: column; padding: 28px 22px 32px; }
+  .side { display: contents; }
+  .logo { margin-bottom: 20px; font-size: clamp(48px, 15vw, 84px); }
+  .side dl + dl { order: 2; width: 100%; max-width: 440px; margin-top: 36px; }
+  .side dd a { padding: 5px 0; }
+  .side dd:has(a) { margin: -5px 0; }
+  .photos { order: 1; gap: 10px; padding: 24px 0 0; }
+  .row:not(.pair) { flex-direction: column; align-items: stretch; }
+  .row:not(.pair) > * { flex: none; }
+  .photos .set, .photos .row, .photos .col, .photos .row:not(.pair) > img, .photos .col > img { width: 100% !important; margin-top: 0 !important; }
+  .print { order: 3; width: min(80%, 380px); margin-top: 44px; }
+}
