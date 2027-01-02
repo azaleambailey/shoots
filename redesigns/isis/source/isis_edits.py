@@ -88,7 +88,7 @@ def lit(g,a):
     H,W=g.shape; c=np.asarray(Image.open('perch.png').convert('RGB').crop((150,300,1470,2400)).resize((W,H),Image.LANCZOS))/255.; r,b=c[...,0],c[...,2]; L=c.mean(2); yy,xx=grid(H,W); G=nd.gaussian_filter
     skin=np.clip((G(r-b,1.5)-.035)/.05,0,1)
     face=blob([(188,178),(215,120),(270,92),(330,100),(372,150),(392,230),(388,300),(345,362),(295,380),(245,350),(205,290),(186,230)],(H,W),7)*skin
-    low=G(g*face,26)/(G(face,26)+1e-3); f=np.clip(g+.62*(.80-low),0,1); f=np.clip(f+.35*(f-G(f,5)),0,1); g=g*(1-face)+f*face
+    low=G(g*face,26)/(G(face,26)+1e-3); f=np.clip(g+.34*(.74-low),0,1); f=np.clip(f+.2*(f-G(f,5)),0,1); g=g*(1-face)+f*face
     cool=(G(b-r,2)/(G(L,2)+.03)>.10)&(yy>600)&(yy<1030)&(a>.5); cool=nd.binary_closing(cool,iterations=5); l,n=nd.label(cool); z=nd.sum(cool,l,range(1,n+1)); cool=nd.binary_fill_holes(np.isin(l,1+np.flatnonzero(z>1500)))
     j=G(cool.astype(float),1.2); base=G(L,1); t=np.clip(base/.62,0,1)**.62; t=np.clip(.16+.92*t+1.6*(L-G(L,7)),0,1); g=g*(1-j)+t*j
     shirt=(G(L,1.5)<.11)&(abs(G(r-b,2))<.03)&(yy>335)&(yy<870)&~cool&(xx>270); shirt=nd.binary_opening(shirt,iterations=3); q=G(shirt.astype(float),1.2); g=g*(1-q)
