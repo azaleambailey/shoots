@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Sundial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* The shadow of the print runs across the floor, under the photos. */
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: max(640px, 57vw); overflow: hidden; }
+      .id { position: absolute; left: var(--edge); top: var(--edge); }
+      .photos { position: absolute; right: var(--edge); top: var(--edge); width: 65vw; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+      .print { position: absolute; left: calc(var(--edge) - 10px); bottom: 2.5vh; height: max(50%, 29vw); }
+      .print img { width: auto; height: 100%; max-width: none; }
+    }
+    @media (max-width: 800px) { .print { overflow: hidden; margin-right: -20px !important; } .print img { width: 190%; max-width: none; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/sundial-still.webp" /><img src="img/sundial.webp" width="2500" height="1180" alt="Black and white print of Isis" /></picture></div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>

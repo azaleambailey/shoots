@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Contact sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* A full-height contact sheet, marked up in red grease pencil. */
+    .sheet { position: relative; }
+    .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #e0301e; stroke-width: 7; stroke-linecap: round; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: auto 1fr; height: 100vh; min-height: max(600px, 46vw); overflow: hidden; }
+      .print { height: 100%; min-height: inherit; }
+      .print img { width: auto; height: 100%; min-height: inherit; max-width: none; }
+      .right { display: flex; flex-direction: column; justify-content: space-between; padding: var(--edge); min-width: 0; }
+      .photos { display: grid; grid-template-columns: .74fr .87fr 1fr; gap: var(--gap); align-items: end; }
+    }
+    @media (max-width: 800px) { .page { display: flex !important; flex-direction: column; } .right { display: contents; } .id { order: -1; } .print { position: relative !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print sheet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/contact-still.webp" /><img src="img/contact.webp" width="780" height="1515" alt="Black and white print of Isis" /></picture><svg viewBox="0 0 780 1515" aria-hidden="true"><path d="M282 52c62-38 178-40 214 12 30 62 24 226-8 282-50 48-166 46-206-4-36-70-34-226 14-300" /><path d="M36 806c44-34 170-36 206 2 26 58 24 250-6 294-46 34-158 32-196-4-26-62-28-226 4-288" /><path d="M300 1478c50-12 130-16 178-6M310 1492c48-8 110-10 160-4" /></svg></div>
+    <div class="right">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+  </main>
+</body>
+</html>

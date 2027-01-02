@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Turn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* The print on the left is always the pose of the photo you are looking at. */
+    .print picture { display: block; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: 44vw 1fr; }
+      .left { position: sticky; top: 0; height: 100vh; min-height: 560px; }
+      .id { position: absolute; left: var(--edge); top: var(--edge); }
+      .print { position: absolute; inset: auto 0 0 var(--edge); height: 66%; }
+      .print picture { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
+      .print .on { clip-path: inset(0); z-index: 1; transition: clip-path .6s steps(6); }
+      .print .off { clip-path: inset(100% 0 0 0); transition: clip-path .6s steps(6); }
+      .print img { width: auto; height: 100%; }
+      .photos { padding: var(--edge) var(--edge) var(--edge) 0; display: grid; gap: 16vh; }
+      .photos li { width: min(100%, 62vh); }
+      .photos li:nth-child(even) { margin-left: auto; }
+    }
+    @media (max-width: 800px) { .print picture { display: none; } .print .on { display: block; } }
+    @media (prefers-reduced-motion: reduce) { .print picture { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="left">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+    <div class="print">
+      <picture class="on"><source media="(prefers-reduced-motion: reduce)" srcset="img/pose-chair-still.webp" /><img src="img/pose-chair.webp" width="941" height="1324" alt="Black and white print of Isis" /></picture>
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/pose-rope-still.webp" /><img src="img/pose-rope.webp" width="880" height="1324" alt="" /></picture>
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/pose-stand-still.webp" /><img src="img/pose-stand.webp" width="683" height="1324" alt="" /></picture>
+    </div>
+    </div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+  <script>
+    const prints = [...document.querySelectorAll('.print picture')];
+    const photos = [...document.querySelectorAll('.photos li')];
+    let current = 0;
+    function turn() {
+      const middle = innerHeight / 2;
+      const gap = li => { const r = li.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - middle); };
+      const next = photos.reduce((best, li, i) => gap(li) < gap(photos[best]) ? i : best, 0);
+      if (next === current) return;
+      prints.forEach((p, i) => { p.classList.toggle('on', i === next); p.classList.toggle('off', i === current); });
+      current = next;
+    }
+    if (innerWidth > 800) addEventListener('scroll', turn, { passive: true });
+  </script>
+</body>
+</html>

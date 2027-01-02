@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Rope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* The rope she holds leaves the print, runs up the page and becomes the line the photos hang from. */
+    .rope { display: none; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: max(640px, 49vw); overflow: hidden; }
+      .id { position: absolute; left: var(--edge); top: var(--edge); }
+      .print { position: absolute; left: var(--edge); bottom: 3vh; height: 58%; }
+      .print img { width: auto; height: 100%; max-width: none; }
+      .photos { position: absolute; right: var(--edge); top: 15vh; width: 58vw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+      .photos li { transform-origin: 50% -5vh; }
+      .photos li:nth-child(1) { margin-top: 3vh; }
+      .photos li:nth-child(2) { margin-top: 7vh; }
+      .photos li:nth-child(3) { margin-top: 1vh; }
+      .rope { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; fill: none; stroke-linecap: butt; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/sway-still.webp" /><img src="img/sway.webp" width="837" height="1210" alt="Black and white print of Isis" /></picture></div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    <svg class="rope" aria-hidden="true"><path id="cord" stroke="#141414" stroke-width="9" /><path id="twist" stroke="#fff" stroke-width="2.4" stroke-linecap="round" /><g id="clips" fill="#141414"></g></svg>
+  </main>
+  <script>
+    const page = document.querySelector('.page'), her = document.querySelector('.print img');
+    const photos = [...document.querySelectorAll('.photos li')], $ = id => document.getElementById(id);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let step = 0;
+    function draw() {
+      if (innerWidth <= 800) return;
+      const W = page.clientWidth, H = page.clientHeight, r = her.getBoundingClientRect(), o = page.getBoundingClientRect();
+      // Where the rope in the print reaches the floor.
+      const x0 = r.left - o.left + r.width * .865, y0 = r.top - o.top + r.height * .83;
+      const left = page.querySelector('.photos').offsetLeft, hooks = [];
+      photos.forEach((li, i) => {
+        const a = still ? 0 : Math.sin(step / 9 * Math.PI + i * 1.3) * .7;
+        li.style.transform = `rotate(${a + [-.9, .7, -.5][i]}deg)`;
+        hooks.push([left + li.offsetLeft + li.offsetWidth / 2, page.querySelector('.photos').offsetTop + li.offsetTop - 6]);
+      });
+      const s = still ? 0 : Math.sin(step / 9 * Math.PI) * 6, up = left - 34;
+      let d = `M${x0} ${y0} C${x0 + 4} ${y0 + 60}, ${x0 + 24} ${H - 18 + s / 2}, ${x0 + 90} ${H - 18 + s / 2} S${up + 10} ${H * .95}, ${up - 20} ${H * .74} S${up - 50 + s} ${H * .4}, ${up + s / 2} ${H * .25} S${hooks[0][0] - 110} ${hooks[0][1] + 8}, ${hooks[0][0]} ${hooks[0][1]}`;
+      for (let i = 1; i < 3; i++) { const [a, b] = hooks[i - 1], [x, y] = hooks[i], m = (x - a) / 3; d += ` C${a + m} ${b + 26 - s}, ${x - m} ${y + 26 + s}, ${x} ${y}`; }
+      const [a, b] = hooks[2]; d += ` C${a + 90} ${b - 4}, ${W - 30} ${b - 50}, ${W + 20} ${b - 90}`;
+      const cord = $('cord'); cord.setAttribute('d', d);
+      // The strands: short slanted strokes all along the rope.
+      const length = cord.getTotalLength(); let strands = '', p = cord.getPointAtLength(0);
+      for (let at = 7; at < length; at += 7) {
+        const q = cord.getPointAtLength(at), c = (q.x - p.x) / 7, n = (q.y - p.y) / 7;
+        strands += `M${(p.x - n * 2.6 - c * 2.4).toFixed(1)} ${(p.y + c * 2.6 - n * 2.4).toFixed(1)}L${(p.x + n * 2.6 + c * 2.4).toFixed(1)} ${(p.y - c * 2.6 + n * 2.4).toFixed(1)}`; p = q;
+      }
+      $('twist').setAttribute('d', strands);
+      $('clips').innerHTML = hooks.map(([x, y], i) => `<rect x="${x - 6}" y="${y - 13}" width="12" height="36" rx="2" transform="rotate(${[-4, 3, -2][i]} ${x} ${y})" />`).join('');
+    }
+    draw(); addEventListener('load', draw); addEventListener('resize', draw);
+    if (!still) setInterval(() => { step++; draw(); }, 140);
+  </script>
+</body>
+</html>

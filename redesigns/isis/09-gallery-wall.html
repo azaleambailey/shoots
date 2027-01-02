@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Gallery wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* One long wall you walk along sideways. She sits on the floor line; the photos hang at eye height. */
+    .walk { display: none; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: 600px; }
+      .wall { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; background: linear-gradient(#141414, #141414) 0 88% / 100% 3px no-repeat local; }
+      .start { position: relative; flex: none; width: max(50vw, 78vh); scroll-snap-align: start; }
+      .id { position: absolute; left: var(--edge); top: var(--edge); }
+      .print { position: absolute; left: var(--edge); bottom: calc(12% - 2px); height: 49%; }
+      .print img { width: auto; height: 100%; max-width: none; }
+      .photos { display: flex; gap: 7vw; flex: none; padding: var(--edge) 9vw 0 4vw; }
+      .photos li { flex: none; scroll-snap-align: center; }
+      .photos img { width: auto; height: 73vh; max-width: none; box-shadow: 10px 12px 0 #e4e4e4; }
+      .walk { display: flex; gap: 8px; position: absolute; right: var(--edge); bottom: 2.2vh; }
+      .walk button { width: 48px; height: 48px; border: 0; background: none; color: inherit; cursor: pointer; }
+      .walk svg { width: 34px; fill: none; stroke: currentColor; stroke-width: 3; }
+      .walk button:disabled { opacity: .25; cursor: default; }
+    }
+    @media (max-width: 800px) { .print img { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="wall" tabindex="0" aria-label="Photos of Isis, scroll sideways">
+      <div class="start">
+      <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+      <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/echo-still.webp" /><img src="img/echo.webp" width="1495" height="1020" alt="Black and white print of Isis" /></picture></div>
+      </div>
+      <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+    </div>
+    <div class="walk"><button type="button" id="back" aria-label="Previous photo"><svg viewBox="0 0 34 20"><path d="M33 10H2M10 2l-8 8 8 8" /></svg></button><button type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 34 20"><path d="M1 10h31M24 2l8 8-8 8" /></svg></button></div>
+  </main>
+  <script>
+    const wall = document.querySelector('.wall'), back = document.getElementById('back'), next = document.getElementById('next');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = d => wall.scrollBy({ left: d * innerWidth * .42, behavior: calm ? 'auto' : 'smooth' });
+    back.onclick = () => go(-1); next.onclick = () => go(1);
+    function ends() { back.disabled = wall.scrollLeft < 4; next.disabled = wall.scrollLeft > wall.scrollWidth - wall.clientWidth - 4; }
+    wall.addEventListener('scroll', ends, { passive: true }); addEventListener('load', ends); addEventListener('resize', ends); ends();
+  </script>
+</body>
+</html>

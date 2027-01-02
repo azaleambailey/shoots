@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: She is the letters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* She stands in for both letters I in her own name. */
+    .letters { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: end; }
+    .letters img { width: auto; }
+    .letters b { font: 900 var(--s)/.72 Gabarito, Helvetica, Arial, sans-serif; height: calc(var(--s) * .72); margin-left: calc(var(--s) * .01); }
+    .letters img { height: calc(var(--s) * .76); max-width: none; }
+    h1 { margin: 0; }
+    @media (min-width: 801px) {
+      .page { display: grid; grid-template-columns: 43vw 1fr; }
+      .left { position: sticky; top: 0; height: 100vh; min-height: 620px; padding: var(--edge); display: flex; flex-direction: column; justify-content: space-between; }
+      .id { display: flex; gap: 3vw; align-items: end; }
+      .name { font-size: clamp(40px, 4.6vw, 84px); }
+      .letters { --s: min(49vh, 29vw); row-gap: 1.6vh; }
+      .photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--edge); padding: var(--edge) var(--edge) var(--edge) 0; align-items: start; }
+      .photos li:nth-child(2) { margin-top: 34vh; }
+      .photos li:nth-child(3) { margin-top: -30vh; }
+    }
+    @media (max-width: 800px) { .letters { --s: 74vw; row-gap: 14px; } .id div { margin-top: 18px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="left">
+      <header class="id">
+        <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+        <div><h1>Isis</h1><p class="when">Location to come<br />December 2025</p></div>
+      </header>
+      <div class="print letters" aria-hidden="true">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/pose-stand-still.webp" /><img src="img/pose-stand.webp" width="683" height="1324" alt="" /></picture><b>S</b>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/pose-chair-still.webp" /><img src="img/pose-chair.webp" width="941" height="1324" alt="" /></picture><b>S</b>
+      </div>
+    </div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>

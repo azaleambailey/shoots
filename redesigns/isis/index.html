@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isis page drafts</title>
+  <meta name="claude:search" content="Ten design drafts of a portrait photo page for Isis, shown as a grid of large previews. Choosing one opens the working page at desktop or phone size, with buttons to step to the next draft. White page, heavy black lettering, black and white riso prints." />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: #fff; color: #141414; font: 400 16px/1.4 Arimo, Helvetica, Arial, sans-serif; }
+    main { padding: clamp(20px, 3vw, 48px); }
+    h1 { margin: 0 0 clamp(20px, 3vw, 40px); font: 900 clamp(40px, 5vw, 76px)/.9 Gabarito, Helvetica, Arial, sans-serif; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 36px 28px; }
+    a { color: inherit; text-decoration: none; }
+    a img { display: block; width: 100%; height: auto; border: 1px solid #d4d4d4; }
+    a:hover img { border-color: #141414; }
+    a b { display: block; margin-top: 10px; font-size: 18px; }
+    :focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+    #view { position: fixed; inset: 0; display: none; flex-direction: column; background: #e9e9e9; }
+    #view.open { display: flex; }
+    nav { display: flex; align-items: center; gap: 4px; padding: 4px 10px; background: #fff; border-bottom: 1px solid #141414; }
+    nav strong { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    button { min-width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    button:hover { text-decoration: underline; text-underline-offset: 3px; }
+    #stage { flex: 1; position: relative; overflow: hidden; }
+    iframe { position: absolute; top: 0; border: 0; background: #fff; transform-origin: 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Isis, ten ways</h1>
+    <div class="grid" id="grid"></div>
+  </main>
+  <div id="view">
+    <nav><button id="all">All drafts</button><button id="prev" aria-label="Previous draft">Back</button><strong id="title"></strong><button id="size">Phone</button><button id="next">Next</button></nav>
+    <div id="stage"></div>
+  </div>
+  <script>
+  {
+    const drafts = [
+      ['01-sundial', 'Sundial', 'Her shadow swings across the floor under the photos.'],
+      ['02-turn', 'Turn', 'The print changes to match the photo you scroll to.'],
+      ['03-cut-strips', 'Cut strips', 'She slides apart in strips and comes back together.'],
+      ['04-rope', 'Rope', 'The rope in her hands becomes the line the photos hang from.'],
+      ['05-yellow-chair', 'Yellow chair', 'Black ink on the yellow of her chair, all three poses in turn.'],
+      ['06-she-is-the-letters', 'She is the letters', 'She stands in for both letters I in ISIS.'],
+      ['07-contact-sheet', 'Contact sheet', 'Twelve small frames flip between negative and print, with red pencil marks.'],
+      ['08-night', 'Night', 'White ink on black, with a light passing over her face.'],
+      ['09-gallery-wall', 'Gallery wall', 'A long wall you walk along sideways.'],
+      ['10-overprint', 'Overprint', 'Your name in denim blue, and dots that shrink until they turn into her.'],
+    ];
+    const $ = id => document.getElementById(id);
+    $('grid').innerHTML = drafts.map(([f, n, d], i) => `<a href="#${f}"><img src="thumbs/${f}.webp" width="1080" height="675" alt="" /><b>${i + 1}. ${n}</b>${d}</a>`).join('');
+    let at = -1, phone = false, frame;
+    function fit() {
+      if (!frame) return;
+      const W = $('stage').clientWidth, H = $('stage').clientHeight, small = W < 600;
+      const w = phone ? Math.min(390, W) : small ? W : Math.max(1280, W), k = phone || small ? 1 : W / w;
+      Object.assign(frame.style, { width: w + 'px', height: H / k + 'px', transform: `scale(${k})`, left: (W - w * k) / 2 + 'px' });
+      $('size').hidden = small; $('size').textContent = phone ? 'Desktop' : 'Phone';
+    }
+    function show() {
+      at = drafts.findIndex(d => '#' + d[0] === location.hash);
+      $('view').classList.toggle('open', at >= 0); document.body.style.overflow = at >= 0 ? 'hidden' : '';
+      $('stage').textContent = ''; frame = null;
+      if (at < 0) return;
+      $('title').textContent = `${at + 1}. ${drafts[at][1]}`;
+      frame = document.createElement('iframe'); frame.title = drafts[at][1]; frame.src = drafts[at][0] + '.html';
+      $('stage').append(frame); fit();
+    }
+    const go = d => { location.hash = drafts[(at + d + drafts.length) % drafts.length][0]; };
+    $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+    $('all').onclick = () => { location.hash = 'all'; };
+    $('size').onclick = () => { phone = !phone; fit(); };
+    addEventListener('hashchange', show); addEventListener('resize', fit); show();
+  }
+  </script>
+</body>
+</html>

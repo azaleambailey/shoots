@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Overprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* Two passes through the press: the name in denim blue, then her in black on top. */
+    .name { color: #3d74b8; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: max(620px, 55vw); overflow: hidden; }
+      .name { position: absolute; left: 1.4vw; top: 2vh; font-size: 14.1vw; line-height: .8; white-space: nowrap; letter-spacing: -.005em; }
+      .name br { display: none; }
+      .print { position: absolute; left: 1vw; bottom: 0; height: 88%; pointer-events: none; }
+      .print img { width: auto; height: 100%; max-width: none; }
+      .text { position: absolute; left: 45vw; top: calc(2vh + 12.6vw); display: flex; gap: 3vw; }
+      h1 { margin: 0; }
+      .photos { position: absolute; right: var(--edge); bottom: var(--edge); left: 45vw; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+    }
+    @media (max-width: 800px) { .print { position: relative !important; margin-top: -5vw !important; pointer-events: none; } .text { margin-bottom: 20px; } h1 { margin: 0; } .page { display: flex !important; flex-direction: column; } .text { order: 1; } .photos { order: 2; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br /> Bailey</a></p>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/dots-still.webp" /><img src="img/dots.webp" width="930" height="1320" alt="Black and white print of Isis" /></picture></div>
+    <div class="text"><h1>Isis</h1><p class="when">Location to come<br />December 2025</p></div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>

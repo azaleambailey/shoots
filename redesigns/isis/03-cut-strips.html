@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Cut strips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* The name is sliced once; the print is sliced into bands that slide apart and back. */
+    .name { position: relative; }
+    .name a { display: block; width: fit-content; clip-path: inset(-5% -20% 73% -20%); }
+    .name span { position: absolute; left: .09em; top: .025em; clip-path: inset(27% -20% -5% -20%); pointer-events: none; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: max(620px, 53vw); overflow: hidden; }
+      .id { position: absolute; left: var(--edge); top: var(--edge); }
+      .print { position: absolute; left: -1vw; bottom: 0; height: 64%; }
+      .print img { width: auto; height: 100%; max-width: none; }
+      .photos { position: absolute; inset: 0 0 0 40vw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+      .photos li { align-self: start; }
+      .photos li:nth-child(2) { align-self: end; }
+      .photos li:nth-child(3) { align-self: start; margin-top: 9vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a><span aria-hidden="true">Azalea<br />Bailey</span></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/strips-still.webp" /><img src="img/strips.webp" width="1160" height="1340" alt="Black and white print of Isis" /></picture></div>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>

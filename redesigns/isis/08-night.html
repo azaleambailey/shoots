@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    body { background: #0b0b0b; color: #fff; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: 52vw; overflow: hidden; }
+      .print { position: absolute; left: -3vw; bottom: 0; height: 100%; width: 44vw; display: flex; align-items: flex-end; }
+      .print img { width: 100%; height: auto; max-width: none; }
+      .id { position: absolute; z-index: 1; left: var(--edge); bottom: var(--edge); }
+      .photos { position: absolute; right: var(--gap); top: 50%; translate: 0 -50%; width: min(58vw, 145vh); display: grid; grid-template-columns: 2fr 1fr; gap: 0 var(--gap); }
+      .photos li:first-child { grid-row: 1 / 3; }
+      .photos img { height: 100%; object-fit: cover; }
+      .photos li:nth-child(2) { padding-bottom: calc(var(--gap) / 2); }
+      .photos li:nth-child(3) { padding-top: calc(var(--gap) / 2); }
+    }
+    @media (max-width: 800px) { .print { margin: -28px -20px -90px !important; } .id { position: relative !important; margin-bottom: 28px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/lamp-still.webp" /><img src="img/lamp.webp" width="924" height="1260" alt="Black and white print of Isis" /></picture></div>
+    <header class="id">
+      <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea<br />Bailey</a></p>
+      <h1>Isis</h1>
+      <p class="when">Location to come<br />December 2025</p>
+    </header>
+    <ol class="photos">
+      <li><img src="img/isis-1.webp" width="1333" height="2000" alt="Isis sitting backwards on a yellow chair, looking up to one side" /></li>
+      <li><img src="img/isis-2.webp" width="1333" height="2000" alt="Isis crouched on a paint-chipped table, holding a rope against her knee" /></li>
+      <li><img src="img/isis-3.webp" width="1333" height="2000" alt="Isis standing with her hands at the waist of her jeans, in front of a red painting" /></li>
+    </ol>
+  </main>
+</body>
+</html>
