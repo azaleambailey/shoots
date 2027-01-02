@@ -23,9 +23,9 @@ dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Two small prints: one near, one smaller and farther back. */
 .figures img { position: absolute; width: auto; z-index: 2; pointer-events: none; }
-.near { left: 5.4%; bottom: 4.5%; height: min(29%, 18vw); }
+.near { left: 5.4%; bottom: 4.5%; height: min(39%, 24vw); }
 .far { left: 26%; bottom: 14%; height: min(17%, 10.6vw); }
-@media (max-height: 859px) { .near { height: min(21%, 18vw); } .far { height: min(13%, 10.6vw); bottom: 11%; } }
+@media (max-height: 859px) { .near { height: min(30%, 24vw); } .far { height: min(13%, 10.6vw); bottom: 11%; } }
 
 @media (max-width: 900px) {
   .poster { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding: 28px 22px 32px; }
@@ -37,7 +37,7 @@ dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
   dl { font-size: 16px; }
   .info dd a { padding: 5px 0; }
   .info dd:has(a) { margin: -5px 0; }
-  .figures { order: 3; position: relative; height: 52vw; max-height: 330px; margin-top: 28px; }
-  .near { left: 0; bottom: 0; height: 88%; max-width: none; }
-  .far { left: 46%; bottom: 34%; height: 50%; }
+  .figures { order: 3; position: relative; height: 52vw; max-height: 330px; margin-top: 52px; }
+  .near { left: 0; bottom: 0; height: 112%; max-width: none; }
+  .far { left: 50%; bottom: 36%; height: 46%; }
 }
