@@ -33,7 +33,7 @@ dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .poster { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding: 0 22px 32px; }
   .info, .riso { position: static; translate: none; }
   /* The logo in the animation shows the name, so the title is kept for screen readers only. */
-  h1 { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .poster h1 { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .riso { position: relative; right: auto; order: 1; width: auto; height: 100vh; height: 100svh; aspect-ratio: auto; margin: 0 -22px; }
   .riso video, .riso img { object-fit: contain; }
   .riso button { right: 18px; bottom: 6px; padding: 12px 4px; }
