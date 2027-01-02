@@ -69,6 +69,19 @@ def L_solid():
             ink=grain((A[k]*w+A[k-1]*(1-w))*band,k*9+i); m=np.maximum(K[k]*w+K[k-1]*(1-w),ink)
             v=255-235*np.clip(ink/np.maximum(m,.01),0,1); q=lambda z:(np.round(z*5)/5*255).astype('uint8'); L.append(Image.merge('LA',[Image.fromarray((np.round((v-20)/47)*47+20).clip(20,255).astype('uint8')),Image.fromarray(q(m))]).convert('RGBA')); D.append(90 if i<7 else 1500)
     o=dict(lossless=True,quality=60,method=4); L[0].save(f'{OUT}/crossing-solid.webp',save_all=True,append_images=L[1:],duration=D,loop=0,**o); L[7].save(f'{OUT}/crossing-solid-still.webp',**o); print('solid',os.path.getsize(f'{OUT}/crossing-solid.webp')//1024)
+def solid(ink,m):
+    v=255-235*np.clip(ink/np.maximum(m,.01),0,1); return Image.merge('LA',[Image.fromarray((np.round((v-20)/47)*47+20).clip(20,255).astype('uint8')),Image.fromarray((np.round(m*5)/5*255).astype('uint8'))]).convert('RGBA')
+def one(out,photo,box,med,tall):
+    """one pose: a bar of light crosses and she is printed again with the dots at another angle"""
+    g,a=size(crop(photo,box,med),tall); H,W=g.shape; yy,xx=grid(H,W); K=key(a); V=[half(g,a,4.8),half(g,a,4.8,75)]; L=[];D=[]
+    for k in range(2):
+        for i in range(8):
+            if i<7: e=(i+1)/8*(W+500)-250; x=xx+.25*(yy-H/2); w=np.clip((e-x)/6,0,1); band=1-.9*np.exp(-((x-e)/70)**2)
+            else: w=band=1
+            ink=grain((V[k]*w+V[k-1]*(1-w))*band,k*9+i); L.append(solid(ink,np.maximum(K,ink))); D.append(90 if i<7 else 2200)
+    o=dict(lossless=True,quality=60,method=4); L[0].save(f'{OUT}/{out}.webp',save_all=True,append_images=L[1:],duration=D,loop=0,**o); L[7].save(f'{OUT}/{out}-still.webp',**o); print(out,L[0].size,os.path.getsize(f'{OUT}/{out}.webp')//1024)
+def L_perch(): one('perch','perch',(150,300,1470,2400),.45,1280)  # DSC_0501, head in her hand
+def L_pose(): one('chair-solid','chair',(330,420,1130,1510),.47,1180)
 def L_frame():
     g0=np.asarray(Image.open('stand.png').convert('L').resize((880,1320),Image.LANCZOS))/255.; lo,hi=np.percentile(g0,[1,99.3]); g=np.clip((g0-lo)/(hi-lo),0,1)**.72; g=np.clip(g+.5*(g-nd.gaussian_filter(g,14)),0,1); H,W=g.shape; yy,xx=grid(H,W); F=[]
     for i in range(12):

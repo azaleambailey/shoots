@@ -64,9 +64,10 @@
     const colours = [['red', 'Painting red', 'From the painting behind her.'], ['blue', 'Denim blue', 'From her jeans.'], ['green', 'Rail green', 'From the green rail.'], ['copper', 'Hair copper', 'From the light in her hair.'], ['pink', 'Riso pink', 'The classic bright riso ink.'],
       ['orange', 'Orange', 'Bright and warm.'], ['outline', 'White, black outline', 'Cut out like a sticker.'], ['four', 'Four colours', 'Yellow, red, blue and green from your photos.'], ['under', 'Pink under her', 'Her black ink is printed over the letters.'], ['fade', 'Yellow to pink', 'One colour melts into the next.']]
       .map(([k, n, d], i) => [`colour-${k}`, `C${i + 1}`, n, d, `${v}gabarito-${k}-stand`]);
-    const latest = [['behind', 'N2', 'Black, behind her', 'The one you picked, to compare with.'], ['front', 'N6', 'Black, in front of her', 'The name is in front of her at the bottom, and she fades into the paper behind it.'], ['low', 'N7', 'Text at the bottom', 'N2 with your name, the location and the date under her.']]
+    const latest = [['behind', 'N2', 'Your pick', 'To compare with.'], ['beside', 'N8', 'Text beside her face', 'Your name, the location and the date stacked in the space on the left.'], ['sides', 'N9', 'Text either side of her', 'Your first name on one side of her, your last name on the other. She stays in this pose.'], ['upright', 'N10', 'Text up her sides', 'Your name climbs one side of her, the details run down the other.'],
+      ['sent', 'N11', 'Your photo, N2 layout', 'The photo you sent as the print of her, with the text on top as in N2.'], ['face', 'N12', 'Your photo, text by her face', 'The text sits in the white space she looks toward.'], ['curve', 'N13', 'Your photo, text along her back', 'The text bends around her shoulder and down her back.']]
       .map(([k, c, n, d]) => [k === 'behind' ? 'pick-behind' : `name-${k}`, c, n, d, `08-4-name.html#${k}-rope`]);
-    const names = [['under', 'Black, under her', 'She rises from behind her own name.'], ['behind', 'Black, behind her', 'Her hair overlaps the letters.'], ['over', 'Black, over her', 'Placed as in 8.4, with a thin white edge.'], ['block', 'White on a black block', 'The block is the same width as the print.'], ['outline', 'White, black outline', 'Placed as in 8.4.']]
+    const names = [['under', 'Black, under her', 'She rises from behind her own name.'], ['behind', 'Black, behind her', 'Her hair overlaps the letters.'], ['over', 'Black, over her', 'Placed as in 8.4, with a thin white edge.'], ['block', 'White on a black block', 'The block is the same width as the print.'], ['outline', 'White, black outline', 'Placed as in 8.4.'], ['front', 'Black, in front of her', 'She fades into the paper behind the name.'], ['low', 'Text at the bottom', 'N2 with your name, the location and the date under her.']]
       .map(([k, n, d], i) => [`name-${k}`, `N${i + 1}`, n, d, `08-4-name.html#${k}-rope`]).concat([['name-mix', '', 'Try them together', 'Switch the name, the letters and the big photo.', '08-4-name.html#mix-under-stand']]);
     const mixer = [['mixer', '', 'Mix your own', 'Choose the font, the colour and the big photo, and see them together.', `${v}mix-bodoni-pink-rope`]];
     const refined = [
@@ -97,7 +98,7 @@
     const $ = id => document.getElementById(id);
     const cards = list => list.map(([f, k, n, d]) => `<a href="#${f}"><img src="thumbs/${f}.webp" width="1080" height="675" alt="" loading="lazy" /><b>${k} ${n}</b>${d}</a>`).join('');
     const put = (id, from, to) => { $(id).innerHTML = cards(drafts.slice(from, to)); };
-    put('latest', 0, 3); put('names', 3, 9); put('mix', 9, 10); put('fonts', 10, 20); put('colours', 20, 30); put('sheets', 30, 35); put('portraits', 35, 40); put('first', 40);
+    let from = 0; for (const [id, n] of [['latest', latest.length], ['names', names.length], ['mix', 1], ['fonts', 10], ['colours', 10], ['sheets', 5], ['portraits', 5], ['first', 10]]) put(id, from, from += n);
     let at = -1, phone = false, frame;
     function fit() {
       if (!frame) return;
