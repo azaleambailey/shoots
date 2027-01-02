@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Isis page drafts</title>
-  <meta name="claude:search" content="Design drafts of a portrait photo page for Isis: a mixer for font, colour and main photo, ten font versions, ten colour versions, and the earlier drafts, shown as large previews. Choosing one opens the working page at desktop or phone size, with buttons to step to the next draft. White page, heavy black lettering, black and white riso prints." />
+  <meta name="claude:search" content="Design drafts of a portrait photo page for Isis: five black or white name versions, a mixer for font, colour and main photo, ten font versions, ten colour versions, and the earlier drafts, shown as large previews. Choosing one opens the working page at desktop or phone size, with buttons to step to the next draft. White page, heavy black lettering, black and white riso prints." />
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
   <style>
@@ -14,7 +14,7 @@
     main { padding: clamp(20px, 3vw, 48px); }
     h1 { margin: 0 0 clamp(20px, 3vw, 40px); font: 900 clamp(40px, 5vw, 76px)/.9 Gabarito, Helvetica, Arial, sans-serif; text-transform: uppercase; }
     h2 { margin: 64px 0 18px; font-size: 26px; line-height: 1.1; }
-    .one { max-width: 900px; }
+    .one { max-width: 900px; margin-bottom: 36px; }
     h1 + h2 { margin-top: 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 36px 28px; }
     a { color: inherit; text-decoration: none; }
@@ -35,10 +35,11 @@
 <body>
   <main>
     <h1>Isis, light crossing</h1>
+    <div class="grid" id="names"></div>
+    <h2>Earlier: fonts</h2>
     <div class="grid one" id="mix"></div>
-    <h2>Fonts</h2>
     <div class="grid" id="fonts"></div>
-    <h2>Colours</h2>
+    <h2>Earlier: colours</h2>
     <div class="grid" id="colours"></div>
     <h2>Second round: contact sheet</h2>
     <div class="grid" id="sheets"></div>
@@ -61,6 +62,8 @@
     const colours = [['red', 'Painting red', 'From the painting behind her.'], ['blue', 'Denim blue', 'From her jeans.'], ['green', 'Rail green', 'From the green rail.'], ['copper', 'Hair copper', 'From the light in her hair.'], ['pink', 'Riso pink', 'The classic bright riso ink.'],
       ['orange', 'Orange', 'Bright and warm.'], ['outline', 'White, black outline', 'Cut out like a sticker.'], ['four', 'Four colours', 'Yellow, red, blue and green from your photos.'], ['under', 'Pink under her', 'Her black ink is printed over the letters.'], ['fade', 'Yellow to pink', 'One colour melts into the next.']]
       .map(([k, n, d], i) => [`colour-${k}`, `C${i + 1}`, n, d, `${v}gabarito-${k}-stand`]);
+    const names = [['under', 'Black, under her', 'She rises from behind her own name.'], ['behind', 'Black, behind her', 'Her hair overlaps the letters.'], ['over', 'Black, over her', 'Placed as in 8.4, with a thin white edge.'], ['block', 'White on a black block', 'The block is the same width as the print.'], ['outline', 'White, black outline', 'Placed as in 8.4.']]
+      .map(([k, n, d], i) => [`name-${k}`, `N${i + 1}`, n, d, `08-4-name.html#${k}-rope`]).concat([['name-mix', '', 'Try them together', 'Switch the name, the letters and the big photo.', '08-4-name.html#mix-under-stand']]);
     const mixer = [['mixer', '', 'Mix your own', 'Choose the font, the colour and the big photo, and see them together.', `${v}mix-bodoni-pink-rope`]];
     const refined = [
       ['07-1-twelve-edits', '7.1', 'Twelve edits', 'Three columns, one for each photo, every frame a different edit. Red circles mark the picks.'],
@@ -86,11 +89,11 @@
       ['09-gallery-wall', 'Gallery wall', 'A long wall you walk along sideways.'],
       ['10-overprint', 'Overprint', 'Your name in denim blue, and dots that shrink until they turn into her.'],
     ];
-    const drafts = [...mixer, ...fonts, ...colours, ...refined, ...first.map((d, i) => [d[0], String(i + 1), d[1], d[2]])];
+    const drafts = [...names, ...mixer, ...fonts, ...colours, ...refined, ...first.map((d, i) => [d[0], String(i + 1), d[1], d[2]])];
     const $ = id => document.getElementById(id);
     const cards = list => list.map(([f, k, n, d]) => `<a href="#${f}"><img src="thumbs/${f}.webp" width="1080" height="675" alt="" loading="lazy" /><b>${k} ${n}</b>${d}</a>`).join('');
     const put = (id, from, to) => { $(id).innerHTML = cards(drafts.slice(from, to)); };
-    put('mix', 0, 1); put('fonts', 1, 11); put('colours', 11, 21); put('sheets', 21, 26); put('portraits', 26, 31); put('first', 31);
+    put('names', 0, 6); put('mix', 6, 7); put('fonts', 7, 17); put('colours', 17, 27); put('sheets', 27, 32); put('portraits', 32, 37); put('first', 37);
     let at = -1, phone = false, frame;
     function fit() {
       if (!frame) return;

@@ -58,6 +58,17 @@ def L_three():
             e=(i+1)/8*(W+500)-250; x=xx+.25*(yy-H/2); w=np.clip((e-x)/6,0,1); band=np.exp(-((x-e)/70)**2); F.append(grain((n*w+o*(1-w))*(1-.9*band),k*9+i)); D.append(90)
         F.append(grain(n,k*9+7)); D.append(1500)
     save('crossing',F,D,still=7)
+def L_solid():
+    """the same crossing with white paper inside her outline, so that lettering can stand behind her"""
+    bx={'chair':(330,420,1130,1510),'rope':(290,290,1090,1380),'stand':(150,90,950,1180)}; P=[size(crop(n,b,.47),1180) for n,b in bx.items()]; H,W=P[0][0].shape; yy,xx=grid(H,W); L=[];D=[]
+    A=[half(g,a,4.8) for g,a in P]; K=[key(a) for g,a in P]
+    for k in range(3):
+        for i in range(8):
+            if i<7: e=(i+1)/8*(W+500)-250; x=xx+.25*(yy-H/2); w=np.clip((e-x)/6,0,1); band=1-.9*np.exp(-((x-e)/70)**2)
+            else: w=1; band=1
+            ink=grain((A[k]*w+A[k-1]*(1-w))*band,k*9+i); m=np.maximum(K[k]*w+K[k-1]*(1-w),ink)
+            v=255-235*np.clip(ink/np.maximum(m,.01),0,1); q=lambda z:(np.round(z*5)/5*255).astype('uint8'); L.append(Image.merge('LA',[Image.fromarray((np.round((v-20)/47)*47+20).clip(20,255).astype('uint8')),Image.fromarray(q(m))]).convert('RGBA')); D.append(90 if i<7 else 1500)
+    o=dict(lossless=True,quality=60,method=4); L[0].save(f'{OUT}/crossing-solid.webp',save_all=True,append_images=L[1:],duration=D,loop=0,**o); L[7].save(f'{OUT}/crossing-solid-still.webp',**o); print('solid',os.path.getsize(f'{OUT}/crossing-solid.webp')//1024)
 def L_frame():
     g0=np.asarray(Image.open('stand.png').convert('L').resize((880,1320),Image.LANCZOS))/255.; lo,hi=np.percentile(g0,[1,99.3]); g=np.clip((g0-lo)/(hi-lo),0,1)**.72; g=np.clip(g+.5*(g-nd.gaussian_filter(g,14)),0,1); H,W=g.shape; yy,xx=grid(H,W); F=[]
     for i in range(12):

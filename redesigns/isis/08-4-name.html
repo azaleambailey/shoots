@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Isis, draft: Light crossing in black and white</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="refine.css" />
+  <style>
+    /* Her name in the same lettering as Azalea's. The address picks where it sits and the big photo, e.g. #under-rope. #mix shows the controls. */
+    .page { --unit: 1vw; }
+    .page h1 { position: relative; z-index: 2; width: fit-content; margin: 0; font-size: calc(var(--unit) * 20.2) !important; line-height: .72; letter-spacing: .005em; white-space: nowrap; color: #141414; }
+    .print { z-index: 1; }
+    .over h1 { -webkit-text-stroke: .06em #fff; paint-order: stroke fill; }
+    .outline h1 { color: #fff; -webkit-text-stroke: .05em #141414; paint-order: stroke fill; }
+    .behind h1 { z-index: 0; }
+    .block h1 { color: #fff; }
+    #mix { display: none; }
+    .mixing #mix { display: flex; gap: 8px 18px; position: fixed; z-index: 9; right: 14px; bottom: 14px; padding: 10px 16px; background: #fff; border: 1px solid #141414; }
+    #mix label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+    #mix select { height: 44px; padding: 0 8px; border: 1px solid #141414; border-radius: 0; background: #fff; color: inherit; font: 400 16px Arimo, Arial, sans-serif; }
+    @media (min-width: 801px) {
+      .page { position: relative; height: 100vh; min-height: 52vw; overflow: hidden; --tall: max(100vh, 52vw); }
+      .print { position: absolute; left: 0; bottom: 0; width: 41vw; display: flex; justify-content: center; }
+      .print img { width: auto; height: calc(var(--tall) - 7.5vw); max-width: none; }
+      .name { position: absolute; z-index: 2; left: var(--edge); top: var(--edge); }
+      .when { position: absolute; z-index: 2; right: 59vw; top: var(--edge); margin: 0; text-align: right; }
+      .page h1 { position: absolute; left: calc(var(--edge) - .8vw); bottom: 2.2vw; }
+      .photos { position: absolute; right: var(--gap); top: 50%; translate: 0 -50%; width: min(57vw, 145vh); }
+      .under .print, .block .print { bottom: 17.1vw; }
+      .under .print img, .block .print img { height: calc(var(--tall) - 24.2vw); }
+      .block::before { content: ""; position: absolute; left: 0; bottom: 0; width: 41vw; height: 17.2vw; background: #141414; }
+      .block h1 { bottom: 1.5vw; }
+      .behind h1 { bottom: auto; top: calc(var(--edge) + 78px); }
+      .behind .print img { height: calc(var(--tall) - var(--edge) - 78px - 6.6vw); }
+    }
+    @media (max-width: 800px) {
+      .page { --unit: 2.4vw; display: flex !important; flex-direction: column; }
+      .when { margin-top: 6px; }
+      .print { margin: 16px 0 -26vw !important; position: relative !important; }
+      .page h1 { order: 1; margin: 0 0 30px -1.5vw; }
+      .photos { order: 2; }
+      .under .print { margin-bottom: 0 !important; }
+      .under h1 { padding-top: 0; }
+      .block .print { margin-bottom: 0 !important; }
+      .block h1 { width: auto; margin: 0 -20px 20px; padding: 5vw 18px 6vw; background: #141414; }
+      .behind h1 { order: 0; margin: 22px 0 0 -1.5vw; }
+      .behind .print { margin: -15vw 0 28px !important; order: 1; }
+      .mixing .page { padding-bottom: 130px !important; }
+      .mixing #mix { left: 12px; right: 12px; bottom: 12px; padding: 8px; }
+      #mix label { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; font-size: 13px; }
+      #mix select { width: 100%; padding: 0 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="name"><a href="https://azaleambailey.github.io/shoots/">Azalea Bailey</a></p>
+    <p class="when">Santa Reparata International<br />School of Art, Florence, Italy<br />December 7, 2025</p>
+    <div class="print"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/crossing-still.webp" /><img src="img/crossing.webp" width="866" height="1180" alt="Black and white print of Isis" /></picture></div>
+    <h1 aria-label="Isis">ISIS</h1>
+    <ol class="photos mosaic" id="photos"></ol>
+  </main>
+  <form id="mix">
+    <label for="look">Name <select id="look"></select></label>
+    <label for="letters">Letters <select id="letters"><option>ISIS</option><option>Isis</option></select></label>
+    <label for="big">Big photo <select id="big"></select></label>
+  </form>
+  <script>
+  {
+    const looks = { under: 'Black, under her', behind: 'Black, behind her', over: 'Black, over her', block: 'White on a black block', outline: 'White, black outline' };
+    const photos = {
+      rope: ['With the rope', 2, 'Isis crouched on a paint-chipped table, holding a rope against her knee'],
+      stand: ['Standing', 3, 'Isis standing with her hands at the waist of her jeans, in front of a red painting'],
+      chair: ['On the chair', 1, 'Isis sitting backwards on a yellow chair, looking up to one side'],
+    };
+    const $ = id => document.getElementById(id);
+    let look = 'under', big = 'rope';
+    function show() {
+      document.querySelector('.page').className = `page ${look}`;
+      // Only the version with the name behind her needs the print with white paper inside her outline.
+      const file = look === 'behind' ? 'img/crossing-solid' : 'img/crossing';
+      document.querySelector('.print source').srcset = `${file}-still.webp`; document.querySelector('.print img').src = `${file}.webp`;
+      const order = [big, ...['chair', 'rope', 'stand'].filter(k => k !== big)];
+      $('photos').innerHTML = order.map(k => `<li><img src="img/isis-${photos[k][1]}.webp" width="1333" height="2000" alt="${photos[k][2]}" /></li>`).join('');
+    }
+    $('look').innerHTML = Object.entries(looks).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    $('big').innerHTML = Object.entries(photos).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+    $('look').onchange = e => { look = e.target.value; show(); };
+    $('letters').onchange = e => { document.querySelector('h1').textContent = e.target.value; };
+    $('big').onchange = e => { big = e.target.value; show(); };
+    function read() {
+      const want = location.hash.slice(1).split('-');
+      document.body.classList.toggle('mixing', want[0] === 'mix');
+      if (want[0] === 'mix') want.shift();
+      if (looks[want[0]]) look = want[0];
+      if (photos[want[1]]) big = want[1];
+      $('look').value = look; $('big').value = big; show();
+    }
+    addEventListener('hashchange', read); read();
+  }
+  </script>
+</body>
+</html>
