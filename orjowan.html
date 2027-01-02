@@ -14,41 +14,48 @@
   <title>Orjowan — Azalea Bailey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
   <link rel="icon" href="photos/bio/web_icon.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home/home.css" />
+  <link rel="stylesheet" href="home/shoot.css" />
 </head>
-<body class="subject-page">
-
-  <nav class="nav-minimal">
-    <ul class="nav-minimal-tabs">
-      <li><a href="index.html" class="nav-tab">Azalea Bailey</a></li>
-      <li><a href="shoots.html#portraiture" class="nav-tab active">Portraiture</a></li>
-      <li><a href="shoots.html#graduation" class="nav-tab">Graduation</a></li>
-    </ul>
-  </nav>
-
-  <ul class="minimal-name-list ab-contact">
-    <li><a href="https://www.instagram.com/azalea.maharani/" target="_blank" rel="noopener">Instagram</a></li>
-    <li><a href="https://www.linkedin.com/in/azaleambailey/" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:azalea.mbailey@berkeley.edu">azalea.mbailey@berkeley.edu</a></li>
-  </ul>
-
-  <section class="gallery-section subject-section">
-    <p class="subject-name">Orjowan</p>
-    <div class="orjowan-collage">
-      <div class="orjowan-collage-col">
-        <div class="orjowan-collage-item shot-1"><img src="photos/portraiture/orjowan/shad.JPG" alt="Orjowan portrait" /></div>
-        <div class="orjowan-collage-item shot-2"><img src="photos/portraiture/orjowan/azalea0005-3.jpg" alt="Orjowan portrait" /></div>
-      </div>
-      <div class="orjowan-collage-item shot-3"><img src="photos/portraiture/orjowan/azalea0004-2.jpg" alt="Orjowan portrait" /></div>
+<body>
+  <main class="shoot">
+    <div class="side">
+      <p class="logo"><a href="index.html">Azalea<br />Bailey</a></p>
+      <dl>
+        <dt>Portraits of</dt>
+        <dd><h1>Orjowan</h1></dd>
+      </dl>
+      <dl>
+        <dt>Shoots</dt>
+        <dd class="two">
+          <a href="isis.html">Isis</a>
+          <a href="dara.html">Dara</a>
+          <a href="nina.html">Nina</a>
+          <a href="nefer.html">Nefer</a>
+          <a href="orjowan.html" aria-current="page">Orjowan</a>
+          <a href="shoots.html#graduation">Graduation</a>
+        </dd>
+        <dt>Say hello</dt>
+        <dd>
+          <a href="https://www.instagram.com/azalea.maharani/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/azaleambailey/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:azalea.mbailey@berkeley.edu">azalea.mbailey@berkeley.edu</a>
+        </dd>
+      </dl>
+      <img class="print" src="home/scarf-2.webp" width="1245" height="1071" alt="" />
     </div>
-  </section>
 
-<script>
-  window.addEventListener('scroll', () => {
-    document.querySelector('.ab-contact')?.classList.toggle('scrolled', window.scrollY > 50);
-  });
-</script>
+    <div class="photos">
+      <div class="row mid">
+        <div class="col" style="--w: 440">
+          <img style="aspect-ratio: 3 / 2;" src="photos/portraiture/orjowan/shad.JPG" alt="Orjowan portrait" />
+          <img style="aspect-ratio: 3 / 2;" src="photos/portraiture/orjowan/azalea0005-3.jpg" alt="Orjowan portrait" />
+        </div>
+        <img style="--w: 700; aspect-ratio: 3 / 2;" src="photos/portraiture/orjowan/azalea0004-2.jpg" alt="Orjowan portrait" />
+      </div>
+    </div>
+  </main>
 </body>
 </html>

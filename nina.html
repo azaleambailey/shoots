@@ -14,46 +14,53 @@
   <title>Nina — Azalea Bailey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gabarito:wght@900&display=swap" />
   <link rel="icon" href="photos/bio/web_icon.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home/home.css" />
+  <link rel="stylesheet" href="home/shoot.css" />
 </head>
-<body class="subject-page">
+<body>
+  <main class="shoot">
+    <div class="side">
+      <p class="logo"><a href="index.html">Azalea<br />Bailey</a></p>
+      <dl>
+        <dt>Portraits of</dt>
+        <dd><h1>Nina</h1></dd>
+      </dl>
+      <dl>
+        <dt>Shoots</dt>
+        <dd class="two">
+          <a href="isis.html">Isis</a>
+          <a href="dara.html">Dara</a>
+          <a href="nina.html" aria-current="page">Nina</a>
+          <a href="nefer.html">Nefer</a>
+          <a href="orjowan.html">Orjowan</a>
+          <a href="shoots.html#graduation">Graduation</a>
+        </dd>
+        <dt>Say hello</dt>
+        <dd>
+          <a href="https://www.instagram.com/azalea.maharani/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/azaleambailey/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:azalea.mbailey@berkeley.edu">azalea.mbailey@berkeley.edu</a>
+        </dd>
+      </dl>
+      <img class="print" src="home/scarf-2.webp" width="1245" height="1071" alt="" />
+    </div>
 
-  <nav class="nav-minimal">
-    <ul class="nav-minimal-tabs">
-      <li><a href="index.html" class="nav-tab">Azalea Bailey</a></li>
-      <li><a href="shoots.html#portraiture" class="nav-tab active">Portraiture</a></li>
-      <li><a href="shoots.html#graduation" class="nav-tab">Graduation</a></li>
-    </ul>
-  </nav>
-
-  <ul class="minimal-name-list ab-contact">
-    <li><a href="https://www.instagram.com/azalea.maharani/" target="_blank" rel="noopener">Instagram</a></li>
-    <li><a href="https://www.linkedin.com/in/azaleambailey/" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:azalea.mbailey@berkeley.edu">azalea.mbailey@berkeley.edu</a></li>
-  </ul>
-
-  <section class="gallery-section subject-section">
-    <p class="subject-name">Nina</p>
-    <div class="nina-grid" style="transform: translateX(-15px);">
-      <div class="nina-col" style="flex: 0 0 385px;">
-        <div class="nina-photo" style="aspect-ratio: 4759 / 4438; width: 330px; margin-left: auto;"><img src="photos/portraiture/nina/Azalea12-3.jpg" alt="Nina portrait" /></div>
-        <div class="nina-photo" style="aspect-ratio: 5307 / 4000;"><img src="photos/portraiture/nina/DSC_0297-6.jpg" alt="Nina portrait" /></div>
-        <div class="nina-photo" style="aspect-ratio: 3 / 2;"><img src="photos/portraiture/nina/DSC_0389-5.jpg" alt="Nina portrait" /></div>
-        <div class="nina-photo" style="aspect-ratio: 2 / 3; width: 308px; margin-left: auto;"><img src="photos/portraiture/nina/DSC_0351-3.jpg" alt="Nina portrait" /></div>
-      </div>
-      <div class="nina-col" style="flex: 0 0 560px; margin-top: 150px;">
-        <div class="nina-photo" style="aspect-ratio: 2 / 3; width: 390px;"><img src="photos/portraiture/nina/DSC_0279-4.jpg" alt="Nina portrait" /></div>
-        <div class="nina-photo" style="aspect-ratio: 3 / 2; width: 620px;"><img src="photos/portraiture/nina/DSC_0873.jpg" alt="Nina portrait" /></div>
+    <div class="photos">
+      <div class="row">
+        <div class="col" style="--w: 385">
+          <img class="right" style="aspect-ratio: 4759 / 4438; width: 86%;" src="photos/portraiture/nina/Azalea12-3.jpg" alt="Nina portrait" />
+          <img style="aspect-ratio: 5307 / 4000;" src="photos/portraiture/nina/DSC_0297-6.jpg" alt="Nina portrait" />
+          <img style="aspect-ratio: 3 / 2;" src="photos/portraiture/nina/DSC_0389-5.jpg" alt="Nina portrait" />
+          <img class="right" style="aspect-ratio: 2 / 3; width: 80%;" src="photos/portraiture/nina/DSC_0351-3.jpg" alt="Nina portrait" />
+        </div>
+        <div class="col" style="--w: 620; margin-top: 15%">
+          <img style="aspect-ratio: 2 / 3; width: 63%;" src="photos/portraiture/nina/DSC_0279-4.jpg" alt="Nina portrait" />
+          <img style="aspect-ratio: 3 / 2;" src="photos/portraiture/nina/DSC_0873.jpg" alt="Nina portrait" />
+        </div>
       </div>
     </div>
-  </section>
-
-<script>
-  window.addEventListener('scroll', () => {
-    document.querySelector('.ab-contact')?.classList.toggle('scrolled', window.scrollY > 50);
-  });
-</script>
+  </main>
 </body>
 </html>
